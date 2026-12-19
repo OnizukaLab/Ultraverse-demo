@@ -6,6 +6,8 @@ English and Japanese narrated videos explaining **retroactive database repair** 
 
 **Original implementation and tutorial:** [gogo9th/ultraverse-sigmod](https://github.com/gogo9th/ultraverse-sigmod). This repository contains the presentation, narration, recorded UI evidence, and video-generation code; the Ultraverse engine and interactive retail application are maintained in that upstream repository.
 
+**Live demo:** [Open the interactive Ultraverse retail demo](http://winterstar.org:8080/).
+
 ## Watch
 
 [Open the video player / 動画再生ページ](https://onizukalab.github.io/Ultraverse-demo/) — watch directly in your browser, with playback controls, captions, and chapter navigation.
@@ -50,26 +52,29 @@ Full replay executed 225,612 transactions; Ultraverse executed 68. Each mode was
 
 The videos assemble original screenshots and sequential UI captures. Waiting time and interaction gaps are shortened; this is not an uninterrupted real-time screen recording. Progress counters and result values in the source screenshots have not been changed.
 
-## Promising applications beyond retail
+## Benefits of Ultraverse for database repair
 
-**Undoing an erroneous transaction alone may leave later database results inconsistent or business outcomes unfair.** Ultraverse reconstructs an alternative present by repairing the past and recomputing dependent business operations. Its combination of within-transaction symbolic execution and cross-transaction read/write dependency analysis provides a general approach to deriving the repaired DB state, reducing the need to handcraft propagation logic for every error type.
+In real-world database applications, cancelling an erroneous historical transaction is often insufficient. Its effects on subsequent transactions must also be identified so that appropriate compensation can be carried out.
 
-The following are **candidate applications, not implemented Ultraverse deployments**. The sources establish the underlying repair needs; the impact paths summarize proposed demo scenarios.
+The following are **candidate applications, not implemented Ultraverse deployments**. The impact paths illustrate how a correction can affect later business outcomes.
 
-| Application | Real-world motivation | Potential forward impact |
-| --- | --- | --- |
-| **Nursery admission allocation** | Toyohashi's December 25, 2024 announcement reported understated capacity at **8 of 66 facilities**, requiring **57 additional offers** and **32 moves to higher-preference facilities**. [City announcement][toyohashi] | Correct capacity → rerun selection → update remaining places → revise other applicants' allocations → revise second-round vacancies. |
-| **Duplicate prescription claims (Medicare Part D)** | Reversing a duplicate claim can change annual accumulated out-of-pocket spending and later benefit calculations. CMS requires affected prescription drug events to be recalculated and **restacked** after retroactive changes. [CMS guidance][cms] | Reverse duplicate → update cumulative spending → recompute later valid claims' cost-sharing → update manufacturer discounts and plan/government settlement data. |
-| **Manufacturing purchase-cost corrections** | ERPNext already implements retrospective stock valuation and accounting reposting; its documentation notes propagation to manufactured items and stock transferred to other warehouses. [Reposting][erp-repost] · [Propagation][erp-propagation] | Correct purchase cost → raw-material valuation → finished-product cost → transferred inventory valuation → cost of goods sold → accounting entries. |
+| Application | Error or correction | Forward impact | Compensation targets |
+| --- | --- | --- | --- |
+| **Airline double booking** | An incorrect seat reservation | Seat availability → subsequent reservations | Rebooking and refunds |
+| **University laboratory assignment** | A grade correction following an appeal | Student ranking → laboratory assignment → other students' assignments | Corrected assignments and renewed notifications |
+| **Nursery admission allocation** | Incorrectly registered admission capacity | Admission selection → other applicants' placements → second-round vacancies | Additional offers and changed placements |
 
-A common repair workflow is: **identify the erroneous transaction → Forward Impact Analysis → Rollback & Retroactive Action & Redo → compare the reconstructed and current DB states to identify required compensation**. This requires recorded transactions and replayable business logic. The state difference informs compensation; it does not by itself define every business action.
+For a concrete example, Toyohashi reported in December 2024 that admission capacity had been incorrectly registered at **eight nursery facilities**, resulting in **57 additional offers** and **32 placement changes**. [Official city announcement][toyohashi]
 
-Nursery allocation is a particularly promising next demo because a capacity correction can affect third parties and allocation fairness, similarly to university laboratory assignment. Existing domain-specific repair tools can already handle some cases, as ERPNext illustrates. Ultraverse's proposed value is a reusable way to derive the corrected state across applications. **Already-issued admission notices, completed payments, and other external effects still require separate, domain-specific compensation.**
+Traditionally, developers must anticipate how each exceptional situation propagates and design its compensation logic. Complex transaction dependencies create a risk of overlooking affected operations or people.
+
+Ultraverse uses **Rollback → Retroactive Action → Redo**, guided by **Forward Impact Analysis**, to reconstruct the consequences from the corrected past to the present and generate the database state that should have resulted. Comparing this reconstructed state with the current state identifies the changes requiring compensation.
+
+**Ultraverse's essential benefit extends beyond repairing the database: transaction history enables comprehensive identification of compensation targets within the recorded, replayable scope, without relying on developers to anticipate every propagation path for each error type.**
+
+Real-world compensation—such as rebooking passengers, issuing refunds, or notifying students and applicants—still requires separate execution and domain-specific decisions. **The completeness of impact identification depends on which operations are recorded and can be replayed.**
 
 [toyohashi]: https://www.city.toyohashi.lg.jp/secure/113584/20241225_%E4%BF%9D%E8%82%B2%E5%9C%92%E7%AD%89%E3%81%AE%E4%BB%A4%E5%92%8C7%E5%B9%B44%E6%9C%88%E5%85%A5%E5%9C%92%E8%80%85%E3%81%AE%E4%B8%80%E6%AC%A1%E9%81%B8%E8%80%83%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E8%BF%BD%E5%8A%A0%E5%86%85%E5%AE%9A%E7%AD%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.pdf
-[cms]: https://www.cms.gov/files/document/reporting-requirements-prescription-drug-event-adjustments-deletions-g-pdf.pdf
-[erp-repost]: https://docs.frappe.io/erpnext/repost-item-valuation
-[erp-propagation]: https://docs.frappe.io/erpnext/stock-value-comparison
 
 ## Rebuild or edit
 
