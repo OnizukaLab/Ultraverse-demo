@@ -1,0 +1,325 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:04.649
+What would the database look like today if a past mistake had been corrected?
+
+2
+00:00:04.650 --> 00:00:11.799
+Ultraverse goes back to the past, repairs a transaction, and recomputes its consequences up to the present.
+
+3
+00:00:11.800 --> 00:00:20.475
+We first explain the principle and the technology, then demonstrate repairs to a rice price registration and a duplicate coupon redemption.
+
+4
+00:00:21.683 --> 00:00:27.382
+In conventional transaction processing, rollback can undo changes before commit.
+
+5
+00:00:27.383 --> 00:00:33.382
+Once a transaction has committed, an ordinary rollback cannot cancel it retroactively.
+
+6
+00:00:33.383 --> 00:00:37.232
+This does not mean that a database can never be repaired.
+
+7
+00:00:37.233 --> 00:00:42.420
+Applications instead issue new corrective or compensating transactions.
+
+8
+00:00:42.421 --> 00:00:47.471
+The difficult part is keeping later, dependent business results consistent.
+
+9
+00:00:48.642 --> 00:00:54.153
+Suppose an application defect causes two reservations for the same seat to commit.
+
+10
+00:00:54.154 --> 00:00:58.203
+Billing, seat allocation, and notifications follow.
+
+11
+00:00:58.204 --> 00:01:04.291
+Deleting one reservation row does not automatically repair those downstream consequences.
+
+12
+00:01:04.292 --> 00:01:10.642
+Conventional applications need business-specific compensation, such as refunds and rebooking.
+
+13
+00:01:11.808 --> 00:01:14.832
+First, go back to a past state.
+
+14
+00:01:14.833 --> 00:01:20.745
+The upper timeline shows the original history, from an erroneous transaction to the present.
+
+15
+00:01:20.746 --> 00:01:26.095
+Below it, we construct an alternative history starting before that transaction.
+
+16
+00:01:26.096 --> 00:01:31.783
+Time travel here operates on the database and its recorded business transaction history.
+
+17
+00:01:32.975 --> 00:01:37.936
+Next, modify, insert, or delete a transaction in the past.
+
+18
+00:01:37.938 --> 00:01:46.049
+Correct an erroneous price registration, insert a missing corrective operation, or remove a fraudulent coupon redemption.
+
+19
+00:01:46.050 --> 00:01:50.088
+This repair point creates a branch in the database history.
+
+20
+00:01:51.267 --> 00:01:56.303
+Then recompute the affected later operations according to the business logic.
+
+21
+00:01:56.304 --> 00:02:01.053
+Changing the past can change present-day payments and membership tiers.
+
+22
+00:02:01.054 --> 00:02:04.191
+The result is a new database universe.
+
+23
+00:02:04.192 --> 00:02:10.229
+Comparing it with the original present lets us inspect a repair or explore a what-if scenario.
+
+24
+00:02:11.433 --> 00:02:14.820
+The first key is inside a single transaction.
+
+25
+00:02:14.821 --> 00:02:24.357
+Ultraverse uses dynamic symbolic execution to capture how values read from the database influence calculations, branches, and updates.
+
+26
+00:02:24.358 --> 00:02:31.833
+It represents this business logic as a compact SQL procedure that preserves its effect on persistent database state.
+
+27
+00:02:33.017 --> 00:02:39.303
+For example, a household becomes a Silver member when monthly spending reaches twenty thousand yen.
+
+28
+00:02:39.304 --> 00:02:45.591
+If a price correction pushes spending over that threshold, the membership decision must change too.
+
+29
+00:02:45.592 --> 00:02:51.553
+Replaying only the originally recorded update statements can miss this change in control flow.
+
+30
+00:02:51.554 --> 00:02:58.379
+Preserving the calculations and branches inside the transaction is essential for correct recomputation.
+
+31
+00:02:59.558 --> 00:03:03.832
+The second key is dependency tracking between transactions.
+
+32
+00:03:03.833 --> 00:03:09.720
+If one transaction writes data that a later transaction reads, the change can propagate.
+
+33
+00:03:09.721 --> 00:03:16.245
+Ultraverse analyzes the columns and rows that queries may read or write to track these dependencies.
+
+34
+00:03:16.246 --> 00:03:22.158
+It excludes unaffected work and replays mutually independent operations in parallel.
+
+35
+00:03:23.350 --> 00:03:30.636
+Dynamic symbolic execution alone does not automatically make replay over a long transaction history scalable.
+
+36
+00:03:30.638 --> 00:03:38.612
+Ultraverse combines application semantics within a transaction with database dependency analysis across transactions.
+
+37
+00:03:38.612 --> 00:03:44.162
+The first preserves business logic; the second reduces the amount of work to replay.
+
+38
+00:03:44.162 --> 00:03:50.212
+Selective replay and safe parallelism are what turn this combination into a scalable approach.
+
+39
+00:03:51.392 --> 00:03:54.778
+We now demonstrate retail database repair.
+
+40
+00:03:54.779 --> 00:04:01.753
+The dataset combines real shopping histories with official Japanese rice prices and modeled rice purchases.
+
+41
+00:04:01.754 --> 00:04:10.516
+It covers 2,467 households and 225,613 transactions after the checkpoint.
+
+42
+00:04:10.517 --> 00:04:16.741
+Holding purchase history fixed, we recompute accounting, points, and membership outcomes.
+
+43
+00:04:16.742 --> 00:04:20.254
+This is not a demand forecasting experiment.
+
+44
+00:04:21.433 --> 00:04:24.057
+Here is the recorded application.
+
+45
+00:04:24.058 --> 00:04:28.495
+We correct a rice price registered for a Tokyo store in October.
+
+46
+00:04:28.496 --> 00:04:32.421
+Select Ultraverse replay, then load the checkpoint.
+
+47
+00:04:33.600 --> 00:04:38.836
+After loading, the application shows the transactions selected for replay.
+
+48
+00:04:38.838 --> 00:04:43.037
+We then start replay to recompute the effects of the correction.
+
+49
+00:04:43.038 --> 00:04:49.325
+Checkpoint loading took 77.73 seconds and is measured separately from replay.
+
+50
+00:04:50.517 --> 00:04:54.691
+This replay completed in 10.352 seconds.
+
+51
+00:04:54.692 --> 00:05:01.803
+It executed 4,823 transactions, or 2.14 percent of the history.
+
+52
+00:05:01.804 --> 00:05:06.242
+The correction changed 76 rows across six tables.
+
+53
+00:05:07.433 --> 00:05:12.020
+For one household, monthly spending crosses twenty thousand yen.
+
+54
+00:05:12.021 --> 00:05:17.982
+Its tier changes from Bronze to Silver, generating a new 150-yen coupon.
+
+55
+00:05:17.983 --> 00:05:21.920
+The payment for a purchase in the following month changes too.
+
+56
+00:05:21.921 --> 00:05:26.996
+This illustrates the business consequences of a corrected historical input.
+
+57
+00:05:28.183 --> 00:05:32.645
+Next, remove a fraudulent duplicate redemption from the past.
+
+58
+00:05:32.646 --> 00:05:38.246
+We compare Ultraverse and full replay using the same checkpoint and the same correction.
+
+59
+00:05:39.433 --> 00:05:45.695
+Ultraverse replayed just 68 transactions out of roughly 226,000.
+
+60
+00:05:45.696 --> 00:05:49.457
+Replay took 0.174 seconds.
+
+61
+00:05:49.458 --> 00:05:54.645
+The displayed time from replay start to results was 1.26 seconds.
+
+62
+00:05:54.646 --> 00:05:57.871
+These figures exclude checkpoint loading.
+
+63
+00:05:59.058 --> 00:06:03.632
+The duplicate discount is corrected from two hundred to one hundred yen.
+
+64
+00:06:03.633 --> 00:06:08.645
+The payment, monthly spending, and manufacturer settlement are updated.
+
+65
+00:06:08.646 --> 00:06:11.507
+Four rows in four tables change.
+
+66
+00:06:11.508 --> 00:06:15.383
+There is no changed points row in this particular case.
+
+67
+00:06:16.558 --> 00:06:25.882
+Full replay processes all 225,612 transactions remaining after the deletion, including unrelated work.
+
+68
+00:06:25.883 --> 00:06:28.107
+It takes several minutes.
+
+69
+00:06:28.108 --> 00:06:37.208
+This video speeds through the captured progress screens and omits waiting time; the elapsed times shown by the application are the recorded measurements.
+
+70
+00:06:38.392 --> 00:06:47.928
+Full replay finished in 459.107 seconds, or 483.78 seconds through result generation.
+
+71
+00:06:47.929 --> 00:06:52.716
+The four changed rows shown in the interface match the Ultraverse result.
+
+72
+00:06:52.717 --> 00:06:59.429
+This is a comparison of displayed changes, not an independent verification of the entire database.
+
+73
+00:07:00.600 --> 00:07:11.962
+In this recorded case, the speedup was about 384 times from replay start through result generation, and about 2,639 times for replay alone.
+
+74
+00:07:11.962 --> 00:07:17.324
+Including checkpoint loading reduces the speedup to about 9.1 times.
+
+75
+00:07:17.325 --> 00:07:23.024
+These are measurements for this localized repair, not a universal performance guarantee.
+
+76
+00:07:23.025 --> 00:07:27.388
+Pre-analysis and initial database construction are excluded.
+
+77
+00:07:28.558 --> 00:07:34.507
+Ultraverse goes back to the past, repairs it, and constructs a new present-day database.
+
+78
+00:07:34.508 --> 00:07:39.670
+Dynamic symbolic execution captures dependencies within a transaction.
+
+79
+00:07:39.671 --> 00:07:44.557
+Database reads and writes capture dependencies between transactions.
+
+80
+00:07:44.558 --> 00:07:50.420
+Together, they preserve business logic while making recomputation selective and fast.
+
+81
+00:07:50.421 --> 00:07:58.508
+This does not reverse real-world events such as sent notifications or completed payments; those require separate compensation.

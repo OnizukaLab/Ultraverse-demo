@@ -8,12 +8,14 @@ English and Japanese narrated videos explaining **retroactive database repair** 
 
 ## Watch
 
+[Open the video player / 動画再生ページ](https://onizukalab.github.io/Ultraverse-demo/) — watch directly in your browser, with playback controls, captions, and chapter navigation.
+
 | Language | Video | Narration | Captions |
 | --- | --- | --- | --- |
-| English | [Ultraverse_Demo_EN.mp4](media/Ultraverse_Demo_EN.mp4) | [English transcript](storyboard/narration_en.md) | [English SRT](media/Ultraverse_Demo_EN.srt) |
-| Japanese | [Ultraverse_Demo_JA.mp4](media/Ultraverse_Demo_JA.mp4) | [Japanese transcript](storyboard/narration_ja.md) | [Japanese SRT](media/Ultraverse_Demo_JA.srt) |
+| English | [▶ Watch in English](https://onizukalab.github.io/Ultraverse-demo/en.html) | [English transcript](storyboard/narration_en.md) | [English SRT](media/Ultraverse_Demo_EN.srt) |
+| Japanese | [▶ 日本語版を再生](https://onizukalab.github.io/Ultraverse-demo/ja.html) | [Japanese transcript](storyboard/narration_ja.md) | [Japanese SRT](media/Ultraverse_Demo_JA.srt) |
 
-Videos use 1920 × 1080 H.264 video, AAC narration, and an optional embedded subtitle track. Download the MP4 if your GitHub preview cannot play it. The English edition has English narration, diagrams, headings, and explanatory overlays; recorded application screens retain the original Japanese UI. Both editions reuse the same recorded results.
+Videos use 1920 × 1080 H.264 video, AAC narration, and an optional embedded subtitle track. The playback pages provide native browser controls and WebVTT captions. MP4 downloads are also available from each player. The English edition has English narration, diagrams, headings, and explanatory overlays; recorded application screens retain the original Japanese UI. Both editions reuse the same recorded results.
 
 Duration: approximately **8 minutes (English)** and **8 minutes 54 seconds (Japanese)**.
 
@@ -88,7 +90,9 @@ python scripts/build.py --lang all --frames-only
 - `storyboard/{ja,en}.json`: generated scene specifications; `voice` is the human-readable transcript and `tts` is pronunciation-controlled speech input.
 - `captures/`: unchanged screenshots used in the recorded demonstration.
 - `evidence/`: captured UI text and measurements.
-- `media/`: final videos, SRT captions, and chapter timing JSON.
+- `media/`: final videos, SRT/WebVTT captions, and chapter timing JSON.
+- `index.html`, `ja.html`, `en.html`, `player.css`, `player.js`: GitHub Pages playback site.
+- `scripts/build_pages.py`: regenerate playback pages and WebVTT captions after editing videos (run after `scripts/build.py`).
 - `build/`: temporary render and speech cache (ignored by Git).
 
 Japanese speech explicitly uses **コメ** for rice, including **コメの価格登録**, while visible headings retain **米**. Voices: `ja-JP-NanamiNeural` and `en-US-AriaNeural`. Narration is synthesized. Font paths can be overridden with `ULTRAVERSE_FONT` and `ULTRAVERSE_FONT_BOLD`.
