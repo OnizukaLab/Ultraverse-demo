@@ -1,0 +1,56 @@
+- banner:
+  - generic: U
+  - heading "Ultraverse 小売ロイヤリティ遡及演算デモ" [level=1]
+  - paragraph: dunnhumby The Complete Journey × 総務省統計局 e-Stat コメ小売価格 結合データセット What-if 分析
+  - group "Language":
+    - button "EN"
+    - button "日本語"
+  - generic: DB準備完了
+  - navigation:
+    - button "データセット概要"
+    - button "DB作成"
+    - button "What-if分析"
+- main:
+  - button "シナリオ 1"
+  - button "シナリオ 2"
+  - button "シナリオ 3" [active]
+  - generic: 特定トランザクションの削除
+  - 'heading "シナリオ 3: 不正な重複クーポン利用の削除" [level=2]'
+  - paragraph: 世帯 2430 のバスケット 33956762175 において、同一メーカークーポン（10000085361）が重複提示された不正トランザクション（GID 891）を遡及削除し、バスケット支払額・月末支出・ポイント・メーカー精算請求を正常状態へ復旧します。
+  - generic: "実行方式:"
+  - radio "Ultraverse replay" [checked]
+  - text: Ultraverse replay
+  - radio "full-replay"
+  - text: full-replay
+  - button "チェックポイント読込"
+  - generic: 待機中
+  - generic: "経過時間: 0.0秒"
+  - generic: モードを選択し、「チェックポイント読込」ボタンを押して開始してください。
+- banner:
+  - generic: U
+  - heading "Ultraverse 小売ロイヤリティ遡及演算デモ" [level=1]
+  - paragraph: dunnhumby The Complete Journey × 総務省統計局 e-Stat コメ小売価格 結合データセット What-if 分析
+  - group "Language":
+    - button "EN"
+    - button "日本語"
+  - generic: DB準備完了
+  - navigation:
+    - button "データセット概要"
+    - button "DB作成"
+    - button "What-if分析"
+- main:
+  - button "シナリオ 1"
+  - button "シナリオ 2"
+  - button "シナリオ 3"
+  - generic: 特定トランザクションの削除
+  - 'heading "シナリオ 3: 不正な重複クーポン利用の削除" [level=2]'
+  - paragraph: 世帯 2430 のバスケット 33956762175 において、同一メーカークーポン（10000085361）が重複提示された不正トランザクション（GID 891）を遡及削除し、バスケット支払額・月末支出・ポイント・メーカー精算請求を正常状態へ復旧します。
+  - generic: "実行方式:"
+  - radio "Ultraverse replay" [checked] [disabled]
+  - text: Ultraverse replay
+  - radio "full-replay" [disabled]
+  - text: full-replay
+  - button "キャンセル"
+  - generic: チェックポイント読込中（prepare-unique 同時実行）
+  - generic: "経過時間: 0.5秒"
+  - generic: "checkpoint.sql 読込中: 1.0 / 155.0 MB (0.6%) · prepare-unique 同時実行中"

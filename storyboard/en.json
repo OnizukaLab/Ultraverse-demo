@@ -1,0 +1,395 @@
+[
+  {
+    "kind": "hero",
+    "title": "Repair the past. Recompute the present.",
+    "sub": "Ultraverse | Database repair and retroactive what-if analysis",
+    "voice": "What would the database look like today if a past mistake had been corrected? Ultraverse goes back to the past, repairs a transaction, and recomputes its consequences up to the present. We first explain the principle and the technology, then demonstrate repairs to a rice price registration and a duplicate coupon redemption.",
+    "id": "01",
+    "tts": "What would the database look like today if a past mistake had been corrected? Ultraverse goes back to the past, repairs a transaction, and recomputes its consequences up to the present. We first explain the principle and the technology, then demonstrate repairs to a rice price registration and a duplicate coupon redemption."
+  },
+  {
+    "kind": "cards",
+    "title": "Commit is the boundary of ordinary rollback",
+    "sub": "A committed business mistake requires a separate repair mechanism",
+    "voice": "In conventional transaction processing, rollback can undo changes before commit. Once a transaction has committed, an ordinary rollback cannot cancel it retroactively. This does not mean that a database can never be repaired. Applications instead issue new corrective or compensating transactions. The difficult part is keeping later, dependent business results consistent.",
+    "body": [
+      [
+        "BEFORE COMMIT",
+        "ROLLBACK",
+        "Undo uncommitted changes"
+      ],
+      [
+        "AFTER COMMIT",
+        "Repair / compensate",
+        "Issue new corrective transactions"
+      ],
+      [
+        "THE CHALLENGE",
+        "Later effects",
+        "Keep dependent results consistent"
+      ]
+    ],
+    "id": "02",
+    "tts": "In conventional transaction processing, rollback can undo changes before commit. Once a transaction has committed, an ordinary rollback cannot cancel it retroactively. This does not mean that a database can never be repaired. Applications instead issue new corrective or compensating transactions. The difficult part is keeping later, dependent business results consistent."
+  },
+  {
+    "kind": "booking",
+    "title": "Example: a double-booked flight seat",
+    "sub": "Changing one reservation does not repair every downstream result",
+    "voice": "Suppose an application defect causes two reservations for the same seat to commit. Billing, seat allocation, and notifications follow. Deleting one reservation row does not automatically repair those downstream consequences. Conventional applications need business-specific compensation, such as refunds and rebooking.",
+    "body": [
+      "Two reservations, one seat",
+      "Reservation A and B committed",
+      "Billing, allocation, notifications",
+      "Deleting one row is insufficient",
+      "Refunds and rebooking may be needed"
+    ],
+    "id": "03",
+    "tts": "Suppose an application defect causes two reservations for the same seat to commit. Billing, seat allocation, and notifications follow. Deleting one reservation row does not automatically repair those downstream consequences. Conventional applications need business-specific compensation, such as refunds and rebooking."
+  },
+  {
+    "kind": "timeline",
+    "title": "1. Go back in the past",
+    "sub": "Return to a database state before the target transaction",
+    "voice": "First, go back to a past state. The upper timeline shows the original history, from an erroneous transaction to the present. Below it, we construct an alternative history starting before that transaction. Time travel here operates on the database and its recorded business transaction history.",
+    "phase": 1,
+    "id": "04",
+    "tts": "First, go back to a past state. The upper timeline shows the original history, from an erroneous transaction to the present. Below it, we construct an alternative history starting before that transaction. Time travel here operates on the database and its recorded business transaction history."
+  },
+  {
+    "kind": "timeline",
+    "title": "2. Repair the past transaction",
+    "sub": "Modify, insert, or delete a historical transaction",
+    "voice": "Next, modify, insert, or delete a transaction in the past. Correct an erroneous price registration, insert a missing corrective operation, or remove a fraudulent coupon redemption. This repair point creates a branch in the database history.",
+    "phase": 2,
+    "id": "05",
+    "tts": "Next, modify, insert, or delete a transaction in the past. Correct an erroneous price registration, insert a missing corrective operation, or remove a fraudulent coupon redemption. This repair point creates a branch in the database history."
+  },
+  {
+    "kind": "timeline",
+    "title": "3. Go back to the future",
+    "sub": "Generate a new database universe at the present time",
+    "voice": "Then recompute the affected later operations according to the business logic. Changing the past can change present-day payments and membership tiers. The result is a new database universe. Comparing it with the original present lets us inspect a repair or explore a what-if scenario.",
+    "phase": 3,
+    "id": "06",
+    "tts": "Then recompute the affected later operations according to the business logic. Changing the past can change present-day payments and membership tiers. The result is a new database universe. Comparing it with the original present lets us inspect a repair or explore a what-if scenario."
+  },
+  {
+    "kind": "flow",
+    "title": "Technology 1: dependencies inside a transaction",
+    "sub": "Dynamic symbolic execution captures data and control dependencies",
+    "voice": "The first key is inside a single transaction. Ultraverse uses dynamic symbolic execution to capture how values read from the database influence calculations, branches, and updates. It represents this business logic as a compact SQL procedure that preserves its effect on persistent database state.",
+    "body": [
+      "SELECT monthly spending",
+      "Compute loyalty points",
+      "Amount ≥ 20,000 yen?",
+      "Update to Silver",
+      "Keep Bronze",
+      "Application logic → SQL procedure"
+    ],
+    "id": "07",
+    "tts": "The first key is inside a single transaction. Ultraverse uses dynamic symbolic execution to capture how values read from the database influence calculations, branches, and updates. It represents this business logic as a compact SQL procedure that preserves its effect on persistent database state."
+  },
+  {
+    "kind": "cards",
+    "title": "Re-evaluate branches, not just values",
+    "sub": "Replaying a fixed list of recorded SQL statements can miss changed decisions",
+    "voice": "For example, a household becomes a Silver member when monthly spending reaches twenty thousand yen. If a price correction pushes spending over that threshold, the membership decision must change too. Replaying only the originally recorded update statements can miss this change in control flow. Preserving the calculations and branches inside the transaction is essential for correct recomputation.",
+    "body": [
+      [
+        "ORIGINAL INPUT",
+        "19,495 yen",
+        "Below threshold → Bronze"
+      ],
+      [
+        "CORRECTED INPUT",
+        "20,037 yen",
+        "Above threshold → Silver"
+      ],
+      [
+        "REPLAY",
+        "Re-evaluate branch",
+        "Issue a new 150-yen coupon"
+      ]
+    ],
+    "id": "08",
+    "tts": "For example, a household becomes a Silver member when monthly spending reaches twenty thousand yen. If a price correction pushes spending over that threshold, the membership decision must change too. Replaying only the originally recorded update statements can miss this change in control flow. Preserving the calculations and branches inside the transaction is essential for correct recomputation."
+  },
+  {
+    "kind": "dependency",
+    "title": "Technology 2: dependencies between transactions",
+    "sub": "Database reads and writes connect one transaction to the next",
+    "voice": "The second key is dependency tracking between transactions. If one transaction writes data that a later transaction reads, the change can propagate. Ultraverse analyzes the columns and rows that queries may read or write to track these dependencies. It excludes unaffected work and replays mutually independent operations in parallel.",
+    "body": [
+      "Price repair",
+      "Purchase total",
+      "Points",
+      "Member tier",
+      "Coupon",
+      "Unrelated household transactions",
+      "Selective replay of affected work | Parallel replay when independent"
+    ],
+    "id": "09",
+    "tts": "The second key is dependency tracking between transactions. If one transaction writes data that a later transaction reads, the change can propagate. Ultraverse analyzes the columns and rows that queries may read or write to track these dependencies. It excludes unaffected work and replays mutually independent operations in parallel."
+  },
+  {
+    "kind": "cards",
+    "title": "Two levels of analysis enable scalability",
+    "sub": "Dynamic symbolic execution + database query dependency analysis",
+    "voice": "Dynamic symbolic execution alone does not automatically make replay over a long transaction history scalable. Ultraverse combines application semantics within a transaction with database dependency analysis across transactions. The first preserves business logic; the second reduces the amount of work to replay. Selective replay and safe parallelism are what turn this combination into a scalable approach.",
+    "body": [
+      [
+        "WITHIN A TRANSACTION",
+        "Symbolic execution",
+        "Represent calculations and branches"
+      ],
+      [
+        "BETWEEN TRANSACTIONS",
+        "Read / write dependencies",
+        "Exclude unaffected operations"
+      ],
+      [
+        "COMBINED",
+        "Efficient recomputation",
+        "Selective replay + safe parallelism"
+      ]
+    ],
+    "id": "10",
+    "tts": "Dynamic symbolic execution alone does not automatically make replay over a long transaction history scalable. Ultraverse combines application semantics within a transaction with database dependency analysis across transactions. The first preserves business logic; the second reduces the amount of work to replay. Selective replay and safe parallelism are what turn this combination into a scalable approach."
+  },
+  {
+    "kind": "cards",
+    "title": "Demo: repairing retail transaction history",
+    "sub": "Correct a rice price and remove a duplicate coupon redemption",
+    "voice": "We now demonstrate retail database repair. The dataset combines real shopping histories with official Japanese rice prices and modeled rice purchases. It covers 2,467 households and 225,613 transactions after the checkpoint. Holding purchase history fixed, we recompute accounting, points, and membership outcomes. This is not a demand forecasting experiment.",
+    "body": [
+      [
+        "REAL SHOPPING HISTORY",
+        "2,467 households",
+        "dunnhumby Complete Journey"
+      ],
+      [
+        "RICE PRICES",
+        "84 Japanese cities",
+        "e-Stat + modeled rice purchases"
+      ],
+      [
+        "TRANSACTION HISTORY",
+        "225,613",
+        "Transactions after the checkpoint"
+      ]
+    ],
+    "id": "11",
+    "tts": "We now demonstrate retail database repair. The dataset combines real shopping histories with official Japanese rice prices and modeled rice purchases. It covers 2,467 households and 225,613 transactions after the checkpoint. Holding purchase history fixed, we recompute accounting, points, and membership outcomes. This is not a demand forecasting experiment."
+  },
+  {
+    "kind": "screen",
+    "image": "cap1.png",
+    "title": "Demo 1: correct a historical rice price",
+    "sub": "Tokyo, October 2024 | 3,285 → 3,787 yen",
+    "voice": "Here is the recorded application. We correct a rice price registered for a Tokyo store in October. Select Ultraverse replay, then load the checkpoint.",
+    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "id": "12",
+    "tts": "Here is the recorded application. We correct a rice price registered for a Tokyo store in October. Select Ultraverse replay, then load the checkpoint."
+  },
+  {
+    "kind": "screen",
+    "image": "run1_0.png",
+    "title": "Select the transactions that need replay",
+    "sub": "Identify affected work in a history of about 226,000 transactions",
+    "voice": "After loading, the application shows the transactions selected for replay. We then start replay to recompute the effects of the correction. Checkpoint loading took 77.73 seconds and is measured separately from replay.",
+    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "id": "13",
+    "tts": "After loading, the application shows the transactions selected for replay. We then start replay to recompute the effects of the correction. Checkpoint loading took 77.73 seconds and is measured separately from replay."
+  },
+  {
+    "kind": "screen_sequence",
+    "images": [
+      "run1_1.png",
+      "run1_2.png",
+      "run1_3.png",
+      "run1_4.png",
+      "run1_5.png",
+      "run1_6.png",
+      "run1_7.png",
+      "run1_8.png",
+      "result1_0.png"
+    ],
+    "title": "Replay the price correction",
+    "sub": "10.352 seconds | 4,823 transactions replayed",
+    "voice": "This replay completed in 10.352 seconds. It executed 4,823 transactions, or 2.14 percent of the history. The correction changed 76 rows across six tables.",
+    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "id": "14",
+    "tts": "This replay completed in 10.352 seconds. It executed 4,823 transactions, or 2.14 percent of the history. The correction changed 76 rows across six tables."
+  },
+  {
+    "kind": "cards",
+    "title": "A correction reaches the following month",
+    "sub": "Spending → membership tier → coupon → next purchase",
+    "voice": "For one household, monthly spending crosses twenty thousand yen. Its tier changes from Bronze to Silver, generating a new 150-yen coupon. The payment for a purchase in the following month changes too. This illustrates the business consequences of a corrected historical input.",
+    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "body": [
+      [
+        "MONTHLY SPENDING",
+        "19,495 → 20,037 yen",
+        "Household 1870"
+      ],
+      [
+        "MEMBERSHIP TIER",
+        "Bronze → Silver",
+        "New 150-yen coupon"
+      ],
+      [
+        "NEXT PAYMENT",
+        "5,022 → 4,860 yen",
+        "Tax changes as well"
+      ]
+    ],
+    "id": "15",
+    "tts": "For one household, monthly spending crosses twenty thousand yen. Its tier changes from Bronze to Silver, generating a new 150-yen coupon. The payment for a purchase in the following month changes too. This illustrates the business consequences of a corrected historical input."
+  },
+  {
+    "kind": "screen",
+    "image": "scenario3_1.png",
+    "title": "Demo 2: remove a duplicate coupon redemption",
+    "sub": "Scenario 3 | Compare Ultraverse with full replay",
+    "voice": "Next, remove a fraudulent duplicate redemption from the past. We compare Ultraverse and full replay using the same checkpoint and the same correction.",
+    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "id": "16",
+    "tts": "Next, remove a fraudulent duplicate redemption from the past. We compare Ultraverse and full replay using the same checkpoint and the same correction."
+  },
+  {
+    "kind": "screen_sequence",
+    "images": [
+      "run3_0.png",
+      "run3_1.png",
+      "run3_2.png",
+      "run3_3.png",
+      "run3_4.png",
+      "run3_5.png"
+    ],
+    "title": "Ultraverse replays just 68 transactions",
+    "sub": "Replay: 0.174 s | Replay start to displayed results: 1.26 s",
+    "voice": "Ultraverse replayed just 68 transactions out of roughly 226,000. Replay took 0.174 seconds. The displayed time from replay start to results was 1.26 seconds. These figures exclude checkpoint loading.",
+    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "id": "17",
+    "tts": "Ultraverse replayed just 68 transactions out of roughly 226,000. Replay took 0.174 seconds. The displayed time from replay start to results was 1.26 seconds. These figures exclude checkpoint loading."
+  },
+  {
+    "kind": "screen",
+    "image": "baseline_progress1_0.png",
+    "title": "Repair payments and manufacturer settlement",
+    "sub": "Duplicate discount: 200 → 100 yen | Payment: 8,679 → 8,787 yen",
+    "voice": "The duplicate discount is corrected from two hundred to one hundred yen. The payment, monthly spending, and manufacturer settlement are updated. Four rows in four tables change. There is no changed points row in this particular case.",
+    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "id": "18",
+    "tts": "The duplicate discount is corrected from two hundred to one hundred yen. The payment, monthly spending, and manufacturer settlement are updated. Four rows in four tables change. There is no changed points row in this particular case."
+  },
+  {
+    "kind": "screen_sequence",
+    "images": [
+      "baseline_run_0.png",
+      "baseline_run_1.png",
+      "baseline_progress2_0.png",
+      "baseline_progress3_0.png",
+      "baseline_progress4_0.png",
+      "baseline_progress5_0.png",
+      "baseline_continuous_0.png",
+      "baseline_continuous_1.png",
+      "baseline_continuous_2.png",
+      "baseline_continuous_3.png",
+      "baseline_continuous_4.png",
+      "baseline_continuous_5.png",
+      "baseline_continuous_6.png",
+      "baseline_continuous_7.png",
+      "baseline_continuous_8.png",
+      "baseline_continuous_9.png",
+      "baseline_continuous_10.png",
+      "baseline_continuous_11.png",
+      "baseline_continuous_12.png",
+      "baseline_continuous_13.png",
+      "baseline_continuous_14.png",
+      "baseline_continuous_15.png",
+      "baseline_continuous_16.png",
+      "baseline_continuous_17.png",
+      "baseline_continuous_18.png",
+      "baseline_continuous_19.png",
+      "baseline_continuous_20.png",
+      "baseline_continuous_21.png",
+      "baseline_continuous_22.png",
+      "baseline_continuous_23.png",
+      "baseline_continuous_24.png",
+      "baseline_continuous_25.png",
+      "baseline_continuous_26.png",
+      "baseline_continuous_27.png",
+      "baseline_continuous_28.png",
+      "baseline_continuous_29.png",
+      "baseline_continuous_30.png",
+      "baseline_continuous_31.png",
+      "baseline_continuous_32.png",
+      "baseline_continuous_33.png",
+      "baseline_continuous_34.png",
+      "baseline_continuous_35.png",
+      "baseline_continuous_36.png",
+      "baseline_continuous_37.png",
+      "baseline_continuous_38.png",
+      "baseline_continuous_39.png",
+      "baseline_finish_0.png",
+      "baseline_finish_2.png",
+      "baseline_finish_4.png",
+      "baseline_finish_6.png",
+      "baseline_finish_8.png",
+      "baseline_finish_10.png",
+      "baseline_finish_12.png",
+      "baseline_finish_14.png",
+      "baseline_finish_16.png",
+      "baseline_finish_18.png",
+      "baseline_finish_20.png",
+      "baseline_finish_22.png",
+      "baseline_finish_24.png",
+      "baseline_finish_26.png",
+      "baseline_finish_28.png",
+      "baseline_finish_30.png",
+      "baseline_finish_32.png",
+      "baseline_finish_34.png",
+      "baseline_result_0.png"
+    ],
+    "title": "Full replay executes 225,612 transactions",
+    "sub": "Includes transactions unaffected by the correction",
+    "voice": "Full replay processes all 225,612 transactions remaining after the deletion, including unrelated work. It takes several minutes. This video speeds through the captured progress screens and omits waiting time; the elapsed times shown by the application are the recorded measurements.",
+    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "id": "19",
+    "tts": "Full replay processes all 225,612 transactions remaining after the deletion, including unrelated work. It takes several minutes. This video speeds through the captured progress screens and omits waiting time; the elapsed times shown by the application are the recorded measurements."
+  },
+  {
+    "kind": "screen",
+    "image": "baseline_detail_0.png",
+    "title": "Full replay produces the same four displayed changes",
+    "sub": "Replay: 459.107 s | Replay start to displayed results: 483.78 s",
+    "voice": "Full replay finished in 459.107 seconds, or 483.78 seconds through result generation. The four changed rows shown in the interface match the Ultraverse result. This is a comparison of displayed changes, not an independent verification of the entire database.",
+    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "id": "20",
+    "tts": "Full replay finished in 459.107 seconds, or 483.78 seconds through result generation. The four changed rows shown in the interface match the Ultraverse result. This is a comparison of displayed changes, not an independent verification of the entire database."
+  },
+  {
+    "kind": "results",
+    "title": "Performance depends on the timing boundary",
+    "sub": "Scenario 3 | Recorded December 9, 2026 | One run per mode",
+    "voice": "In this recorded case, the speedup was about 384 times from replay start through result generation, and about 2,639 times for replay alone. Including checkpoint loading reduces the speedup to about 9.1 times. These are measurements for this localized repair, not a universal performance guarantee. Pre-analysis and initial database construction are excluded.",
+    "id": "21",
+    "tts": "In this recorded case, the speedup was about 384 times from replay start through result generation, and about 2,639 times for replay alone. Including checkpoint loading reduces the speedup to about 9.1 times. These are measurements for this localized repair, not a universal performance guarantee. Pre-analysis and initial database construction are excluded."
+  },
+  {
+    "kind": "end",
+    "title": "Go back. Repair. Return to a new present.",
+    "sub": "Preserve business logic while replaying less work",
+    "voice": "Ultraverse goes back to the past, repairs it, and constructs a new present-day database. Dynamic symbolic execution captures dependencies within a transaction. Database reads and writes capture dependencies between transactions. Together, they preserve business logic while making recomputation selective and fast. This does not reverse real-world events such as sent notifications or completed payments; those require separate compensation.",
+    "body": [
+      "Within a transaction: preserve calculations and branches",
+      "Between transactions: selective and parallel replay",
+      "External notifications and payments need separate compensation"
+    ],
+    "id": "22",
+    "tts": "Ultraverse goes back to the past, repairs it, and constructs a new present-day database. Dynamic symbolic execution captures dependencies within a transaction. Database reads and writes capture dependencies between transactions. Together, they preserve business logic while making recomputation selective and fast. This does not reverse real-world events such as sent notifications or completed payments; those require separate compensation."
+  }
+]

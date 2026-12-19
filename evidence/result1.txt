@@ -1,0 +1,931 @@
+- banner:
+  - generic: U
+  - heading "Ultraverse 小売ロイヤリティ遡及演算デモ" [level=1]
+  - paragraph: dunnhumby The Complete Journey × 総務省統計局 e-Stat コメ小売価格 結合データセット What-if 分析
+  - group "Language":
+    - button "EN"
+    - button "日本語"
+  - generic: DB準備完了
+  - navigation:
+    - button "データセット概要"
+    - button "DB作成"
+    - button "What-if分析"
+- main:
+  - button "シナリオ 1"
+  - button "シナリオ 2"
+  - button "シナリオ 3"
+  - generic: 特定トランザクションの修正
+  - 'heading "シナリオ 1: 価格ファイル誤登録の修正（2024年10月 コシヒカリ単価漏れ）" [level=2]'
+  - paragraph: 店舗 367（東京）の 2024-10-01 コシヒカリ5kg単価登録トランザクション（GID 194）が誤って9月単価（3,285円）のまま登録され、10月15日の手動修正まで18バスケットに誤適用されました。当該トランザクションを正規の10月単価（3,787円）へ遡及修正し、バスケット・ポイント・会員ランク・ランククーポン・翌月取引まで6段階波及を自動再計算します。
+  - generic: "実行方式:"
+  - radio "Ultraverse replay" [checked]
+  - text: Ultraverse replay
+  - radio "full-replay"
+  - text: full-replay
+  - button "チェックポイント読込"
+  - generic: リプレイ完了
+  - generic: "経過時間: 10.4秒"
+  - generic: "Ultraverse replay 完了！合計所要時間: 10.352秒 (4,823 / 225,613 tx 実行、変更レコード 76 件)"
+  - heading "シナリオ 1 実行結果（Ultraverse replay、完了 03:31:15）" [level=2]
+  - generic: 実行モード
+  - generic: Ultraverse replay
+  - generic: 特定トランザクションの修正
+  - generic: リプレイ所要時間
+  - generic: 10.352s
+  - generic: 総経過時間 13.91秒
+  - generic: 再実行トランザクション
+  - generic: 4,823
+  - generic: 全 225,613 件中 2.14%
+  - generic: 状態変更レコード
+  - generic: 76 行
+  - generic: 6 テーブルに影響
+  - generic: price — 計 1 件変更（更新 1、追加 0、削除 0）
+  - generic: 1 / 1 件表示
+  - table:
+    - rowgroup:
+      - row "区分 product_id store_id valid_from valid_to unit_price tax_rate":
+        - columnheader "区分"
+        - columnheader "product_id"
+        - columnheader "store_id"
+        - columnheader "valid_from"
+        - columnheader "valid_to"
+        - columnheader "unit_price"
+        - columnheader "tax_rate"
+    - rowgroup:
+      - row "更新 9001001 367 2024-10-01 2024-10-31 3285→3787 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "9001001"
+        - cell "367"
+        - cell "2024-10-01"
+        - cell "2024-10-31"
+        - cell "3285→3787"
+        - cell "0.08"
+  - generic: basket_line — 計 19 件変更（更新 19、追加 0、削除 0）
+  - generic: 19 / 19 件表示
+  - table:
+    - rowgroup:
+      - row "区分 basket_id line_no household_id store_id ym product_id department quantity unit_price line_amount coupon_disc claim_manufacturer_id tax_rate":
+        - columnheader "区分"
+        - columnheader "basket_id"
+        - columnheader "line_no"
+        - columnheader "household_id"
+        - columnheader "store_id"
+        - columnheader "ym"
+        - columnheader "product_id"
+        - columnheader "department"
+        - columnheader "quantity"
+        - columnheader "unit_price"
+        - columnheader "line_amount"
+        - columnheader "coupon_disc"
+        - columnheader "claim_manufacturer_id"
+        - columnheader "tax_rate"
+    - rowgroup:
+      - row "更新 33970901972 56 1935 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 300 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "33970901972"
+        - cell "56"
+        - cell "1935"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "300"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 33983174291 7 853 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 300 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "33983174291"
+        - cell "7"
+        - cell "853"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "300"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 33983176405 3 1740 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 300 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "33983176405"
+        - cell "3"
+        - cell "1740"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "300"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 33994155806 44 1788 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 300 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "33994155806"
+        - cell "44"
+        - cell "1788"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "300"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 33994156018 2 1870 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 0 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "33994156018"
+        - cell "2"
+        - cell "1870"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "0"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34009720180 10 1862 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 0 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34009720180"
+        - cell "10"
+        - cell "1862"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "0"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34010327249 22 1112 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 0 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34010327249"
+        - cell "22"
+        - cell "1112"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "0"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34032460853 34 1710 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 300 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34032460853"
+        - cell "34"
+        - cell "1710"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "300"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34032467537 3 489 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 300 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34032467537"
+        - cell "3"
+        - cell "489"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "300"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34044968172 34 538 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 150 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044968172"
+        - cell "34"
+        - cell "538"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "150"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34044971091 14 2231 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 150 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044971091"
+        - cell "14"
+        - cell "2231"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "150"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34044971674 22 724 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 0 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044971674"
+        - cell "22"
+        - cell "724"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "0"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34044972362 3 1366 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 0 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044972362"
+        - cell "3"
+        - cell "1366"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "0"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34103312255 16 1112 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 0 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34103312255"
+        - cell "16"
+        - cell "1112"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "0"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34103893577 16 1112 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 0 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34103893577"
+        - cell "16"
+        - cell "1112"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "0"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34133241833 16 2458 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 0 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34133241833"
+        - cell "16"
+        - cell "2458"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "0"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34133241954 47 266 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 0 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34133241954"
+        - cell "47"
+        - cell "266"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "0"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34133242309 29 1890 367 2024-10 9001001 RICE 1 3285→3787 3285→3787 150 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34133242309"
+        - cell "29"
+        - cell "1890"
+        - cell "367"
+        - cell "2024-10"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3285→3787"
+        - cell "3285→3787"
+        - cell "150"
+        - cell "0"
+        - cell "0.08"
+      - row "更新 34762212019 2 1870 396 2024-11 9001001 RICE 1 3842 3842 0→150 0 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "34762212019"
+        - cell "2"
+        - cell "1870"
+        - cell "396"
+        - cell "2024-11"
+        - cell "9001001"
+        - cell "RICE"
+        - cell "1"
+        - cell "3842"
+        - cell "3842"
+        - cell "0→150"
+        - cell "0"
+        - cell "0.08"
+  - generic: basket_total — 計 19 件変更（更新 19、追加 0、削除 0）
+  - generic: 19 / 19 件表示
+  - table:
+    - rowgroup:
+      - row "区分 basket_id household_id store_id sale_date ym subtotal discount tax total":
+        - columnheader "区分"
+        - columnheader "basket_id"
+        - columnheader "household_id"
+        - columnheader "store_id"
+        - columnheader "sale_date"
+        - columnheader "ym"
+        - columnheader "subtotal"
+        - columnheader "discount"
+        - columnheader "tax"
+        - columnheader "total"
+    - rowgroup:
+      - row "更新 33970901972 1935 367 2024-10-02 2024-10 39560→40062 429 3239→3279 42370→42912":
+        - cell "更新":
+          - generic: 更新
+        - cell "33970901972"
+        - cell "1935"
+        - cell "367"
+        - cell "2024-10-02"
+        - cell "2024-10"
+        - cell "39560→40062"
+        - cell "429"
+        - cell "3239→3279"
+        - cell "42370→42912"
+      - row "更新 33983174291 853 367 2024-10-03 2024-10 7203→7705 308 562→602 7457→7999":
+        - cell "更新":
+          - generic: 更新
+        - cell "33983174291"
+        - cell "853"
+        - cell "367"
+        - cell "2024-10-03"
+        - cell "2024-10"
+        - cell "7203→7705"
+        - cell "308"
+        - cell "562→602"
+        - cell "7457→7999"
+      - row "更新 33983176405 1740 367 2024-10-03 2024-10 6687→7189 300 578→618 6965→7507":
+        - cell "更新":
+          - generic: 更新
+        - cell "33983176405"
+        - cell "1740"
+        - cell "367"
+        - cell "2024-10-03"
+        - cell "2024-10"
+        - cell "6687→7189"
+        - cell "300"
+        - cell "578→618"
+        - cell "6965→7507"
+      - row "更新 33994155806 1788 367 2024-10-04 2024-10 28413→28915 446 2277→2317 30244→30786":
+        - cell "更新":
+          - generic: 更新
+        - cell "33994155806"
+        - cell "1788"
+        - cell "367"
+        - cell "2024-10-04"
+        - cell "2024-10"
+        - cell "28413→28915"
+        - cell "446"
+        - cell "2277→2317"
+        - cell "30244→30786"
+      - row "更新 33994156018 1870 367 2024-10-04 2024-10 4093→4595 0 327→367 4420→4962":
+        - cell "更新":
+          - generic: 更新
+        - cell "33994156018"
+        - cell "1870"
+        - cell "367"
+        - cell "2024-10-04"
+        - cell "2024-10"
+        - cell "4093→4595"
+        - cell "0"
+        - cell "327→367"
+        - cell "4420→4962"
+      - row "更新 34009720180 1862 367 2024-10-05 2024-10 7916→8418 0 633→673 8549→9091":
+        - cell "更新":
+          - generic: 更新
+        - cell "34009720180"
+        - cell "1862"
+        - cell "367"
+        - cell "2024-10-05"
+        - cell "2024-10"
+        - cell "7916→8418"
+        - cell "0"
+        - cell "633→673"
+        - cell "8549→9091"
+      - row "更新 34010327249 1112 367 2024-10-06 2024-10 8820→9322 0 705→745 9525→10067":
+        - cell "更新":
+          - generic: 更新
+        - cell "34010327249"
+        - cell "1112"
+        - cell "367"
+        - cell "2024-10-06"
+        - cell "2024-10"
+        - cell "8820→9322"
+        - cell "0"
+        - cell "705→745"
+        - cell "9525→10067"
+      - row "更新 34032460853 1710 367 2024-10-07 2024-10 21701→22203 400 1733→1774 23034→23577":
+        - cell "更新":
+          - generic: 更新
+        - cell "34032460853"
+        - cell "1710"
+        - cell "367"
+        - cell "2024-10-07"
+        - cell "2024-10"
+        - cell "21701→22203"
+        - cell "400"
+        - cell "1733→1774"
+        - cell "23034→23577"
+      - row "更新 34032467537 489 367 2024-10-07 2024-10 4019→4521 321 295→336 3993→4536":
+        - cell "更新":
+          - generic: 更新
+        - cell "34032467537"
+        - cell "489"
+        - cell "367"
+        - cell "2024-10-07"
+        - cell "2024-10"
+        - cell "4019→4521"
+        - cell "321"
+        - cell "295→336"
+        - cell "3993→4536"
+      - row "更新 34044968172 538 367 2024-10-08 2024-10 21702→22204 150 1758→1798 23310→23852":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044968172"
+        - cell "538"
+        - cell "367"
+        - cell "2024-10-08"
+        - cell "2024-10"
+        - cell "21702→22204"
+        - cell "150"
+        - cell "1758→1798"
+        - cell "23310→23852"
+      - row "更新 34044971091 2231 367 2024-10-08 2024-10 9185→9687 150 722→762 9757→10299":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044971091"
+        - cell "2231"
+        - cell "367"
+        - cell "2024-10-08"
+        - cell "2024-10"
+        - cell "9185→9687"
+        - cell "150"
+        - cell "722→762"
+        - cell "9757→10299"
+      - row "更新 34044971674 724 367 2024-10-08 2024-10 15581→16083 100 1238→1278 16719→17261":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044971674"
+        - cell "724"
+        - cell "367"
+        - cell "2024-10-08"
+        - cell "2024-10"
+        - cell "15581→16083"
+        - cell "100"
+        - cell "1238→1278"
+        - cell "16719→17261"
+      - row "更新 34044972362 1366 367 2024-10-08 2024-10 5171→5673 0 413→453 5584→6126":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044972362"
+        - cell "1366"
+        - cell "367"
+        - cell "2024-10-08"
+        - cell "2024-10"
+        - cell "5171→5673"
+        - cell "0"
+        - cell "413→453"
+        - cell "5584→6126"
+      - row "更新 34103312255 1112 367 2024-10-12 2024-10 7501→8003 0 600→641 8101→8644":
+        - cell "更新":
+          - generic: 更新
+        - cell "34103312255"
+        - cell "1112"
+        - cell "367"
+        - cell "2024-10-12"
+        - cell "2024-10"
+        - cell "7501→8003"
+        - cell "0"
+        - cell "600→641"
+        - cell "8101→8644"
+      - row "更新 34103893577 1112 367 2024-10-13 2024-10 7821→8323 0 630→671 8451→8994":
+        - cell "更新":
+          - generic: 更新
+        - cell "34103893577"
+        - cell "1112"
+        - cell "367"
+        - cell "2024-10-13"
+        - cell "2024-10"
+        - cell "7821→8323"
+        - cell "0"
+        - cell "630→671"
+        - cell "8451→8994"
+      - row "更新 34133241833 2458 367 2024-10-14 2024-10 9183→9685 0 762→802 9945→10487":
+        - cell "更新":
+          - generic: 更新
+        - cell "34133241833"
+        - cell "2458"
+        - cell "367"
+        - cell "2024-10-14"
+        - cell "2024-10"
+        - cell "9183→9685"
+        - cell "0"
+        - cell "762→802"
+        - cell "9945→10487"
+      - row "更新 34133241954 266 367 2024-10-14 2024-10 25959→26461 100 2083→2123 27942→28484":
+        - cell "更新":
+          - generic: 更新
+        - cell "34133241954"
+        - cell "266"
+        - cell "367"
+        - cell "2024-10-14"
+        - cell "2024-10"
+        - cell "25959→26461"
+        - cell "100"
+        - cell "2083→2123"
+        - cell "27942→28484"
+      - row "更新 34133242309 1890 367 2024-10-14 2024-10 14776→15278 150 1170→1210 15796→16338":
+        - cell "更新":
+          - generic: 更新
+        - cell "34133242309"
+        - cell "1890"
+        - cell "367"
+        - cell "2024-10-14"
+        - cell "2024-10"
+        - cell "14776→15278"
+        - cell "150"
+        - cell "1170→1210"
+        - cell "15796→16338"
+      - row "更新 34762212019 1870 396 2024-11-05 2024-11 4650 0→150 372→360 5022→4860":
+        - cell "更新":
+          - generic: 更新
+        - cell "34762212019"
+        - cell "1870"
+        - cell "396"
+        - cell "2024-11-05"
+        - cell "2024-11"
+        - cell "4650"
+        - cell "0→150"
+        - cell "372→360"
+        - cell "5022→4860"
+  - generic: points_ledger — 計 19 件変更（更新 19、追加 0、削除 0）
+  - generic: 19 / 19 件表示
+  - table:
+    - rowgroup:
+      - row "区分 basket_id household_id ym points":
+        - columnheader "区分"
+        - columnheader "basket_id"
+        - columnheader "household_id"
+        - columnheader "ym"
+        - columnheader "points"
+    - rowgroup:
+      - row "更新 33970901972 1935 2024-10 423→429":
+        - cell "更新":
+          - generic: 更新
+        - cell "33970901972"
+        - cell "1935"
+        - cell "2024-10"
+        - cell "423→429"
+      - row "更新 33983174291 853 2024-10 74→79":
+        - cell "更新":
+          - generic: 更新
+        - cell "33983174291"
+        - cell "853"
+        - cell "2024-10"
+        - cell "74→79"
+      - row "更新 33983176405 1740 2024-10 69→75":
+        - cell "更新":
+          - generic: 更新
+        - cell "33983176405"
+        - cell "1740"
+        - cell "2024-10"
+        - cell "69→75"
+      - row "更新 33994155806 1788 2024-10 302→307":
+        - cell "更新":
+          - generic: 更新
+        - cell "33994155806"
+        - cell "1788"
+        - cell "2024-10"
+        - cell "302→307"
+      - row "更新 33994156018 1870 2024-10 22→24":
+        - cell "更新":
+          - generic: 更新
+        - cell "33994156018"
+        - cell "1870"
+        - cell "2024-10"
+        - cell "22→24"
+      - row "更新 34009720180 1862 2024-10 42→45":
+        - cell "更新":
+          - generic: 更新
+        - cell "34009720180"
+        - cell "1862"
+        - cell "2024-10"
+        - cell "42→45"
+      - row "更新 34010327249 1112 2024-10 47→50":
+        - cell "更新":
+          - generic: 更新
+        - cell "34010327249"
+        - cell "1112"
+        - cell "2024-10"
+        - cell "47→50"
+      - row "更新 34032460853 1710 2024-10 230→235":
+        - cell "更新":
+          - generic: 更新
+        - cell "34032460853"
+        - cell "1710"
+        - cell "2024-10"
+        - cell "230→235"
+      - row "更新 34032467537 489 2024-10 39→45":
+        - cell "更新":
+          - generic: 更新
+        - cell "34032467537"
+        - cell "489"
+        - cell "2024-10"
+        - cell "39→45"
+      - row "更新 34044968172 538 2024-10 116→119":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044968172"
+        - cell "538"
+        - cell "2024-10"
+        - cell "116→119"
+      - row "更新 34044971091 2231 2024-10 48→51":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044971091"
+        - cell "2231"
+        - cell "2024-10"
+        - cell "48→51"
+      - row "更新 34044971674 724 2024-10 83→86":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044971674"
+        - cell "724"
+        - cell "2024-10"
+        - cell "83→86"
+      - row "更新 34044972362 1366 2024-10 27→30":
+        - cell "更新":
+          - generic: 更新
+        - cell "34044972362"
+        - cell "1366"
+        - cell "2024-10"
+        - cell "27→30"
+      - row "更新 34103312255 1112 2024-10 40→43":
+        - cell "更新":
+          - generic: 更新
+        - cell "34103312255"
+        - cell "1112"
+        - cell "2024-10"
+        - cell "40→43"
+      - row "更新 34103893577 1112 2024-10 42→44":
+        - cell "更新":
+          - generic: 更新
+        - cell "34103893577"
+        - cell "1112"
+        - cell "2024-10"
+        - cell "42→44"
+      - row "更新 34133241833 2458 2024-10 49→52":
+        - cell "更新":
+          - generic: 更新
+        - cell "34133241833"
+        - cell "2458"
+        - cell "2024-10"
+        - cell "49→52"
+      - row "更新 34133241954 266 2024-10 139→142":
+        - cell "更新":
+          - generic: 更新
+        - cell "34133241954"
+        - cell "266"
+        - cell "2024-10"
+        - cell "139→142"
+      - row "更新 34133242309 1890 2024-10 78→81":
+        - cell "更新":
+          - generic: 更新
+        - cell "34133242309"
+        - cell "1890"
+        - cell "2024-10"
+        - cell "78→81"
+      - row "更新 34762212019 1870 2024-11 25→24":
+        - cell "更新":
+          - generic: 更新
+        - cell "34762212019"
+        - cell "1870"
+        - cell "2024-11"
+        - cell "25→24"
+  - generic: member_tier — 計 17 件変更（更新 17、追加 0、削除 0）
+  - generic: 17 / 17 件表示
+  - table:
+    - rowgroup:
+      - row "区分 household_id ym tier qualifying_spend":
+        - columnheader "区分"
+        - columnheader "household_id"
+        - columnheader "ym"
+        - columnheader "tier"
+        - columnheader "qualifying_spend"
+    - rowgroup:
+      - row "更新 1112 2024-10 Silver 26077→27705":
+        - cell "更新":
+          - generic: 更新
+        - cell "1112"
+        - cell "2024-10"
+        - cell "Silver"
+        - cell "26077→27705"
+      - row "更新 1366 2024-10 Gold 67092→67634":
+        - cell "更新":
+          - generic: 更新
+        - cell "1366"
+        - cell "2024-10"
+        - cell "Gold"
+        - cell "67092→67634"
+      - row "更新 1710 2024-10 Gold 99730→100273":
+        - cell "更新":
+          - generic: 更新
+        - cell "1710"
+        - cell "2024-10"
+        - cell "Gold"
+        - cell "99730→100273"
+      - row "更新 1740 2024-10 Gold 97529→98071":
+        - cell "更新":
+          - generic: 更新
+        - cell "1740"
+        - cell "2024-10"
+        - cell "Gold"
+        - cell "97529→98071"
+      - row "更新 1788 2024-10 Gold 125837→126379":
+        - cell "更新":
+          - generic: 更新
+        - cell "1788"
+        - cell "2024-10"
+        - cell "Gold"
+        - cell "125837→126379"
+      - row "更新 1862 2024-10 Silver 27336→27878":
+        - cell "更新":
+          - generic: 更新
+        - cell "1862"
+        - cell "2024-10"
+        - cell "Silver"
+        - cell "27336→27878"
+      - row "更新 1870 2024-10 Bronze→Silver 19495→20037":
+        - cell "更新":
+          - generic: 更新
+        - cell "1870"
+        - cell "2024-10"
+        - cell "Bronze→Silver"
+        - cell "19495→20037"
+      - row "更新 1870 2024-11 Bronze 10472→10310":
+        - cell "更新":
+          - generic: 更新
+        - cell "1870"
+        - cell "2024-11"
+        - cell "Bronze"
+        - cell "10472→10310"
+      - row "更新 1890 2024-10 Silver 23974→24516":
+        - cell "更新":
+          - generic: 更新
+        - cell "1890"
+        - cell "2024-10"
+        - cell "Silver"
+        - cell "23974→24516"
+      - row "更新 1935 2024-10 Gold 91242→91784":
+        - cell "更新":
+          - generic: 更新
+        - cell "1935"
+        - cell "2024-10"
+        - cell "Gold"
+        - cell "91242→91784"
+      - row "更新 2231 2024-10 Bronze 10402→10944":
+        - cell "更新":
+          - generic: 更新
+        - cell "2231"
+        - cell "2024-10"
+        - cell "Bronze"
+        - cell "10402→10944"
+      - row "更新 2458 2024-10 Gold 56791→57333":
+        - cell "更新":
+          - generic: 更新
+        - cell "2458"
+        - cell "2024-10"
+        - cell "Gold"
+        - cell "56791→57333"
+      - row "更新 266 2024-10 Silver 27942→28484":
+        - cell "更新":
+          - generic: 更新
+        - cell "266"
+        - cell "2024-10"
+        - cell "Silver"
+        - cell "27942→28484"
+      - row "更新 489 2024-10 Gold 59462→60005":
+        - cell "更新":
+          - generic: 更新
+        - cell "489"
+        - cell "2024-10"
+        - cell "Gold"
+        - cell "59462→60005"
+      - row "更新 538 2024-10 Gold 51783→52325":
+        - cell "更新":
+          - generic: 更新
+        - cell "538"
+        - cell "2024-10"
+        - cell "Gold"
+        - cell "51783→52325"
+      - row "更新 724 2024-10 Silver 25952→26494":
+        - cell "更新":
+          - generic: 更新
+        - cell "724"
+        - cell "2024-10"
+        - cell "Silver"
+        - cell "25952→26494"
+      - row "更新 853 2024-10 Gold 110457→110999":
+        - cell "更新":
+          - generic: 更新
+        - cell "853"
+        - cell "2024-10"
+        - cell "Gold"
+        - cell "110457→110999"
+  - generic: tier_coupon — 計 1 件変更（更新 0、追加 1、削除 0）
+  - generic: 1 / 1 件表示
+  - table:
+    - rowgroup:
+      - row "区分 coupon_upc household_id ym scope_product_id scope_department disc_amount disc_rate valid_to":
+        - columnheader "区分"
+        - columnheader "coupon_upc"
+        - columnheader "household_id"
+        - columnheader "ym"
+        - columnheader "scope_product_id"
+        - columnheader "scope_department"
+        - columnheader "disc_amount"
+        - columnheader "disc_rate"
+        - columnheader "valid_to"
+    - rowgroup:
+      - row "追加 ∅→99202410018701 ∅→1870 ∅→2024-10 ∅→NULL ∅→RICE ∅→150 ∅→0.00 ∅→2024-11-30":
+        - cell "追加":
+          - generic: 追加
+        - cell "∅→99202410018701"
+        - cell "∅→1870"
+        - cell "∅→2024-10"
+        - cell "∅→NULL"
+        - cell "∅→RICE"
+        - cell "∅→150"
+        - cell "∅→0.00"
+        - cell "∅→2024-11-30"

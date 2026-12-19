@@ -1,0 +1,224 @@
+[
+  {
+    "kind": "title",
+    "title": "過去を変えたら、\nいまはどう変わる？",
+    "sub": "Ultraverse｜小売ロイヤリティの What-if 分析",
+    "voice": "過去の価格設定やクーポン利用が違っていたら、現在のデータはどう変わるでしょうか。ウルトラバースは、過去の取引を変更した場合の影響を、高速に再計算する技術です。"
+  },
+  {
+    "kind": "problem",
+    "title": "1件の修正でも、影響は連鎖する",
+    "sub": "金額の修正だけでは、業務全体の整合性を回復できない",
+    "voice": "例えば、米の価格の登録ミス。購入金額だけを直しても、ポイントや会員ランクは元のままです。さらに、翌月のクーポンや、その利用結果まで変わる場合があります。過去から現在まで、業務処理のつながりをたどる必要があります。"
+  },
+  {
+    "kind": "tech",
+    "title": "Ultraverse の技術",
+    "sub": "アプリケーションの処理と、DBの更新を一体で扱う",
+    "voice": "ウルトラバースは、アプリケーションの処理を、動的シンボリック実行によってSQLプロシージャとして表現します。そしてクエリの依存関係を分析し、変更の影響を受ける処理を特定します。関係のない取引を省き、互いに独立な処理は並列に再実行できます。"
+  },
+  {
+    "kind": "compare",
+    "title": "なぜ高速になるのか",
+    "sub": "Naive：全件再実行　／　Ultraverse：影響範囲を選択して再実行",
+    "voice": "素朴な方法では、過去のチェックポイントに戻り、その後の取引をすべて実行し直します。ウルトラバースは依存関係を使い、必要な取引だけを再実行します。変更の影響が限られるほど、再計算の量を大きく減らせます。"
+  },
+  {
+    "kind": "scenarios",
+    "title": "何をシミュレートできるのか",
+    "sub": "過去の取引を「修正・追加・削除」した場合のDB状態",
+    "voice": "このデモでは、三つのシナリオを用意しています。米の価格登録を修正する。クーポンの割引額を直す処理を、過去に追加する。そして、不正なクーポンの二重利用を削除する。それぞれの変更が、会計、ポイント、会員ランク、精算に与える影響を確認できます。"
+  },
+  {
+    "kind": "data",
+    "title": "実購買データを使った業務シミュレーション",
+    "sub": "2,467世帯・436店舗・約14万回の買い物",
+    "voice": "データは、米国の実購買履歴に、日本の公的な米価格と、モデルで生成した米の購入を組み合わせています。チェックポイント後の取引は約22万6千件です。ここで再計算するのは、与えられた購買履歴に対する業務上の結果です。価格による需要の変化を予測するデモではありません。"
+  },
+  {
+    "kind": "screen",
+    "image": "cap1.png",
+    "title": "実演①　過去の米価格を修正",
+    "sub": "2024年10月・東京の店舗：3,285円 → 3,787円",
+    "voice": "ここから実際の画面です。まず、米の価格登録ミスを修正します。対象は、東京の店舗で10月に登録された価格です。ウルトラバースを選び、チェックポイントを読み込みます。",
+    "note": "実サイトの画面記録｜待ち時間・操作間隔を編集"
+  },
+  {
+    "kind": "screen",
+    "image": "run1_0.png",
+    "title": "再実行対象を絞り込む",
+    "sub": "約22.6万件の履歴から、影響する処理を選択",
+    "voice": "読み込みが終わると、再実行対象の取引数が表示されます。リプレイ実行を押して、変更の影響を計算します。",
+    "note": "チェックポイント読込は77.73秒。以下のリプレイ時間とは別計測。"
+  },
+  {
+    "kind": "screen_sequence",
+    "images": [
+      "run1_1.png",
+      "run1_2.png",
+      "run1_3.png",
+      "run1_4.png",
+      "run1_5.png",
+      "run1_6.png",
+      "run1_7.png",
+      "run1_8.png",
+      "result1_0.png"
+    ],
+    "title": "価格修正を実行",
+    "sub": "Ultraverse replay：10.352秒／4,823件を再実行",
+    "voice": "今回のリプレイは10.352秒で完了しました。実行した取引は全体の2.14パーセント、4,823件です。6つのテーブルで、76行の状態が変わりました。",
+    "note": "実画面の連続キャプチャを編集｜表示時間は実測値"
+  },
+  {
+    "kind": "impact",
+    "image": "scenario3_0.png",
+    "title": "翌月にまで及ぶ、具体的な変化",
+    "sub": "価格修正から、ランク判定・翌月のクーポン利用へ波及",
+    "voice": "変更結果を見ると、ある世帯の月間支出が2万円を超え、会員ランクがブロンズからシルバーへ変わっています。これに伴って150円のクーポンが追加され、翌月の買い物の支払額も変わりました。これが、過去の変更による連鎖的な影響です。",
+    "note": "価格修正の結果画面｜会員ランクとクーポンへの波及"
+  },
+  {
+    "kind": "screen",
+    "image": "scenario3_1.png",
+    "title": "実演②　不正なクーポン二重利用を削除",
+    "sub": "同じシナリオを Ultraverse と全件再実行で比較",
+    "voice": "次に、同じクーポンが二重利用された取引を、過去から取り除きます。同じ変更に対して、ウルトラバースと、素朴な全件再実行の速度を比べます。",
+    "note": "比較対象：シナリオ3／同一のチェックポイントと修正内容"
+  },
+  {
+    "kind": "screen_sequence",
+    "images": [
+      "run3_0.png",
+      "run3_1.png",
+      "run3_2.png",
+      "run3_3.png",
+      "run3_4.png",
+      "run3_5.png"
+    ],
+    "title": "Ultraverse：68件だけを再実行",
+    "sub": "リプレイ 0.174秒／結果生成まで 1.26秒",
+    "voice": "ウルトラバースでは、約22万6千件のうち、再実行は68件だけです。リプレイは0.174秒、結果生成までの画面表示値は1.26秒でした。",
+    "note": "実画面を編集｜チェックポイントの読み込み時間は除く"
+  },
+  {
+    "kind": "screen",
+    "image": "baseline_progress1_0.png",
+    "title": "支払額とメーカー精算を復旧",
+    "sub": "二重割引200円 → 正しい100円／支払額8,679円 → 8,787円",
+    "voice": "結果を見ると、二重に適用された割引が、200円から正しい100円に戻っています。支払額、月間支出、メーカーへの請求額まで、4つのテーブルの4行が更新されました。",
+    "note": "Ultraverseの実行結果。ポイントの変更行はこのケースでは発生していません。"
+  },
+  {
+    "kind": "screen_sequence",
+    "images": [
+      "baseline_run_0.png",
+      "baseline_run_1.png",
+      "baseline_progress2_0.png",
+      "baseline_progress3_0.png",
+      "baseline_progress4_0.png",
+      "baseline_progress5_0.png",
+      "baseline_continuous_0.png",
+      "baseline_continuous_1.png",
+      "baseline_continuous_2.png",
+      "baseline_continuous_3.png",
+      "baseline_continuous_4.png",
+      "baseline_continuous_5.png",
+      "baseline_continuous_6.png",
+      "baseline_continuous_7.png",
+      "baseline_continuous_8.png",
+      "baseline_continuous_9.png",
+      "baseline_continuous_10.png",
+      "baseline_continuous_11.png",
+      "baseline_continuous_12.png",
+      "baseline_continuous_13.png",
+      "baseline_continuous_14.png",
+      "baseline_continuous_15.png",
+      "baseline_continuous_16.png",
+      "baseline_continuous_17.png",
+      "baseline_continuous_18.png",
+      "baseline_continuous_19.png",
+      "baseline_continuous_20.png",
+      "baseline_continuous_21.png",
+      "baseline_continuous_22.png",
+      "baseline_continuous_23.png",
+      "baseline_continuous_24.png",
+      "baseline_continuous_25.png",
+      "baseline_continuous_26.png",
+      "baseline_continuous_27.png",
+      "baseline_continuous_28.png",
+      "baseline_continuous_29.png",
+      "baseline_continuous_30.png",
+      "baseline_continuous_31.png",
+      "baseline_continuous_32.png",
+      "baseline_continuous_33.png",
+      "baseline_continuous_34.png",
+      "baseline_continuous_35.png",
+      "baseline_continuous_36.png",
+      "baseline_continuous_37.png",
+      "baseline_continuous_38.png",
+      "baseline_continuous_39.png",
+      "baseline_finish_0.png",
+      "baseline_finish_2.png",
+      "baseline_finish_4.png",
+      "baseline_finish_6.png",
+      "baseline_finish_8.png",
+      "baseline_finish_10.png",
+      "baseline_finish_12.png",
+      "baseline_finish_14.png",
+      "baseline_finish_16.png",
+      "baseline_finish_18.png",
+      "baseline_finish_20.png",
+      "baseline_finish_22.png",
+      "baseline_finish_24.png",
+      "baseline_finish_26.png",
+      "baseline_finish_28.png",
+      "baseline_finish_30.png",
+      "baseline_finish_32.png",
+      "baseline_finish_34.png",
+      "baseline_result_0.png"
+    ],
+    "title": "Naive：225,612件をすべて再実行",
+    "sub": "影響しない取引も含め、チェックポイント後の履歴を実行",
+    "voice": "一方、全件再実行は、削除対象を除く22万5,612件を処理します。影響しない取引もすべて実行するため、こちらは数分かかります。動画では待ち時間を省略し、進行状況を早送りで示しています。",
+    "note": "実画面の連続キャプチャ｜早送り・待ち時間省略。画面内の経過時間は実測値。"
+  },
+  {
+    "kind": "screen",
+    "image": "baseline_detail_0.png",
+    "title": "全件再実行も完了：変更された4行は一致",
+    "sub": "Naive：リプレイ459.107秒／結果生成まで483.78秒",
+    "voice": "全件再実行が完了しました。リプレイは459.107秒、結果生成まで483.78秒です。画面に表示された4行の変更内容は、ウルトラバースの結果と一致しました。",
+    "note": "同じシナリオを各1回実行。画面の変更レコードを照合。"
+  },
+  {
+    "kind": "results",
+    "title": "今回の実測：結果生成まで約384倍高速",
+    "sub": "シナリオ3｜不正な重複クーポン利用を削除",
+    "metrics": [
+      [
+        "Naive / full-replay",
+        "483.78秒",
+        "225,612件を再実行"
+      ],
+      [
+        "Ultraverse",
+        "1.26秒",
+        "68件を再実行"
+      ],
+      [
+        "高速化率",
+        "約384倍",
+        "483.78 ÷ 1.26"
+      ]
+    ],
+    "takeaway": "リプレイ単体：459.107秒 → 0.174秒（約2,639倍）",
+    "note": "チェックポイント読込・事前解析・DB構築を除く、各1回の測定。\n読込を加えた目安：533.63秒 → 58.80秒（約9.1倍）。",
+    "voice": "結果生成までを含めて比べると、483.78秒に対して1.26秒。今回の測定では、およそ384倍高速でした。リプレイ処理そのものでは、およそ2,639倍です。この比較にはチェックポイントの読み込みや事前準備を含めていません。読み込みを加えた場合は、およそ9倍です。"
+  },
+  {
+    "kind": "end",
+    "title": "過去の変更を、対話的に検証する",
+    "sub": "Ultraverse｜業務処理とDBを横断する What-if 分析",
+    "voice": "ウルトラバースを使えば、過去の取引を変えた場合の影響を、業務処理の連鎖まで調べられます。必要な処理だけを再実行することで、変更の影響が局所的なケースでは、大幅に高速な検証を実現します。"
+  }
+]

@@ -2,6 +2,8 @@
 
 English and Japanese narrated videos explaining **retroactive database repair** with Ultraverse, followed by recorded retail demonstrations.
 
+**Paper:** [Ultraverse — ACM, DOI: 10.1145/3709734](https://dl.acm.org/doi/10.1145/3709734).
+
 **Original implementation and tutorial:** [gogo9th/ultraverse-sigmod](https://github.com/gogo9th/ultraverse-sigmod). This repository contains the presentation, narration, recorded UI evidence, and video-generation code; the Ultraverse engine and interactive retail application are maintained in that upstream repository.
 
 ## Watch
@@ -12,6 +14,8 @@ English and Japanese narrated videos explaining **retroactive database repair** 
 | Japanese | [Ultraverse_Demo_JA.mp4](media/Ultraverse_Demo_JA.mp4) | [Japanese transcript](storyboard/narration_ja.md) | [Japanese SRT](media/Ultraverse_Demo_JA.srt) |
 
 Videos use 1920 × 1080 H.264 video, AAC narration, and an optional embedded subtitle track. Download the MP4 if your GitHub preview cannot play it. The English edition has English narration, diagrams, headings, and explanatory overlays; recorded application screens retain the original Japanese UI. Both editions reuse the same recorded results.
+
+Duration: approximately **8 minutes (English)** and **8 minutes 54 seconds (Japanese)**.
 
 ## What the introduction explains
 
@@ -44,6 +48,27 @@ Full replay executed 225,612 transactions; Ultraverse executed 68. Each mode was
 
 The videos assemble original screenshots and sequential UI captures. Waiting time and interaction gaps are shortened; this is not an uninterrupted real-time screen recording. Progress counters and result values in the source screenshots have not been changed.
 
+## Promising applications beyond retail
+
+**Undoing an erroneous transaction alone may leave later database results inconsistent or business outcomes unfair.** Ultraverse reconstructs an alternative present by repairing the past and recomputing dependent business operations. Its combination of within-transaction symbolic execution and cross-transaction read/write dependency analysis provides a general approach to deriving the repaired DB state, reducing the need to handcraft propagation logic for every error type.
+
+The following are **candidate applications, not implemented Ultraverse deployments**. The sources establish the underlying repair needs; the impact paths summarize proposed demo scenarios.
+
+| Application | Real-world motivation | Potential forward impact |
+| --- | --- | --- |
+| **Nursery admission allocation** | Toyohashi's December 25, 2024 announcement reported understated capacity at **8 of 66 facilities**, requiring **57 additional offers** and **32 moves to higher-preference facilities**. [City announcement][toyohashi] | Correct capacity → rerun selection → update remaining places → revise other applicants' allocations → revise second-round vacancies. |
+| **Duplicate prescription claims (Medicare Part D)** | Reversing a duplicate claim can change annual accumulated out-of-pocket spending and later benefit calculations. CMS requires affected prescription drug events to be recalculated and **restacked** after retroactive changes. [CMS guidance][cms] | Reverse duplicate → update cumulative spending → recompute later valid claims' cost-sharing → update manufacturer discounts and plan/government settlement data. |
+| **Manufacturing purchase-cost corrections** | ERPNext already implements retrospective stock valuation and accounting reposting; its documentation notes propagation to manufactured items and stock transferred to other warehouses. [Reposting][erp-repost] · [Propagation][erp-propagation] | Correct purchase cost → raw-material valuation → finished-product cost → transferred inventory valuation → cost of goods sold → accounting entries. |
+
+A common repair workflow is: **identify the erroneous transaction → Forward Impact Analysis → Rollback & Retroactive Action & Redo → compare the reconstructed and current DB states to identify required compensation**. This requires recorded transactions and replayable business logic. The state difference informs compensation; it does not by itself define every business action.
+
+Nursery allocation is a particularly promising next demo because a capacity correction can affect third parties and allocation fairness, similarly to university laboratory assignment. Existing domain-specific repair tools can already handle some cases, as ERPNext illustrates. Ultraverse's proposed value is a reusable way to derive the corrected state across applications. **Already-issued admission notices, completed payments, and other external effects still require separate, domain-specific compensation.**
+
+[toyohashi]: https://www.city.toyohashi.lg.jp/secure/113584/20241225_%E4%BF%9D%E8%82%B2%E5%9C%92%E7%AD%89%E3%81%AE%E4%BB%A4%E5%92%8C7%E5%B9%B44%E6%9C%88%E5%85%A5%E5%9C%92%E8%80%85%E3%81%AE%E4%B8%80%E6%AC%A1%E9%81%B8%E8%80%83%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E8%BF%BD%E5%8A%A0%E5%86%85%E5%AE%9A%E7%AD%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.pdf
+[cms]: https://www.cms.gov/files/document/reporting-requirements-prescription-drug-event-adjustments-deletions-g-pdf.pdf
+[erp-repost]: https://docs.frappe.io/erpnext/repost-item-valuation
+[erp-propagation]: https://docs.frappe.io/erpnext/stock-value-comparison
+
 ## Rebuild or edit
 
 Requirements: Python 3.10+, FFmpeg/ffprobe, Pillow, edge-tts, and Noto Sans CJK fonts. Speech synthesis requires access to the Microsoft Edge speech service; cached audio is reused when its text, voice, and rate are unchanged.
@@ -52,6 +77,7 @@ Requirements: Python 3.10+, FFmpeg/ffprobe, Pillow, edge-tts, and Noto Sans CJK 
 python -m pip install -r requirements.txt
 python scripts/prepare_storyboard.py
 python scripts/build.py --lang all
+python scripts/validate.py
 # Or: --lang ja / --lang en
 # Inspect diagrams without generating audio/video:
 python scripts/build.py --lang all --frames-only
@@ -71,7 +97,7 @@ Japanese speech explicitly uses **コメ** for rice, including **コメの価格
 
 Please credit the original Ultraverse work and implementation when using this demo:
 
-> Ronny Ko, Chuan Xiao, Makoto Onizuka, Zhiqiang Lin, and Yihe Huang. *Ultraverse: An Efficient What-if Analysis Framework for Software Applications Interacting with Database Systems.* [arXiv:2211.05327](https://arxiv.org/abs/2211.05327).
+> Ronny Ko, Chuan Xiao, Makoto Onizuka, Zhiqiang Lin, and Yihe Huang. *Ultraverse: An Efficient What-if Analysis Framework for Software Applications Interacting with Database Systems.* Proceedings of the ACM on Management of Data, 3(1), 2025. [ACM / DOI: 10.1145/3709734](https://dl.acm.org/doi/10.1145/3709734). [arXiv version](https://arxiv.org/abs/2211.05327).
 
 - **Implementation and interactive retail demo:** https://github.com/gogo9th/ultraverse-sigmod
 - **Technical paper (version used to check this explanation):** https://arxiv.org/html/2211.05327v4

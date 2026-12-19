@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-09",
+  "scenario": 3,
+  "runs_per_mode": 1,
+  "ultraverse": {
+    "checkpoint_s": 57.54,
+    "replay_s": 0.174,
+    "result_elapsed_s": 1.26,
+    "transactions": 68,
+    "changed_rows": 4
+  },
+  "full_replay": {
+    "checkpoint_s": 49.85,
+    "replay_s": 459.107,
+    "result_elapsed_s": 483.78,
+    "transactions": 225612,
+    "changed_rows": 4
+  },
+  "visible_changed_rows_equal": true,
+  "result_speedup": 383.9523809523809,
+  "replay_speedup": 2638.5459770114944,
+  "with_checkpoint_speedup": 9.075340136054422
+}

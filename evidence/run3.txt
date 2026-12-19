@@ -1,0 +1,145 @@
+- banner:
+  - generic: U
+  - heading "Ultraverse 小売ロイヤリティ遡及演算デモ" [level=1]
+  - paragraph: dunnhumby The Complete Journey × 総務省統計局 e-Stat コメ小売価格 結合データセット What-if 分析
+  - group "Language":
+    - button "EN"
+    - button "日本語"
+  - generic: DB準備完了
+  - navigation:
+    - button "データセット概要"
+    - button "DB作成"
+    - button "What-if分析"
+- main:
+  - button "シナリオ 1"
+  - button "シナリオ 2"
+  - button "シナリオ 3"
+  - generic: 特定トランザクションの削除
+  - 'heading "シナリオ 3: 不正な重複クーポン利用の削除" [level=2]'
+  - paragraph: 世帯 2430 のバスケット 33956762175 において、同一メーカークーポン（10000085361）が重複提示された不正トランザクション（GID 891）を遡及削除し、バスケット支払額・月末支出・ポイント・メーカー精算請求を正常状態へ復旧します。
+  - generic: "実行方式:"
+  - radio "Ultraverse replay" [checked]
+  - text: Ultraverse replay
+  - radio "full-replay"
+  - text: full-replay
+  - button "チェックポイント読込"
+  - generic: リプレイ完了
+  - generic: "経過時間: 0.2秒"
+  - generic: "Ultraverse replay 完了！合計所要時間: 0.174秒 (68 / 225,613 tx 実行、変更レコード 4 件)"
+  - heading "シナリオ 3 実行結果（Ultraverse replay、完了 03:33:42）" [level=2]
+  - generic: 実行モード
+  - generic: Ultraverse replay
+  - generic: 特定トランザクションの削除
+  - generic: リプレイ所要時間
+  - generic: 0.174s
+  - generic: 総経過時間 1.26秒
+  - generic: 再実行トランザクション
+  - generic: "68"
+  - generic: 全 225,613 件中 0.03%
+  - generic: 状態変更レコード
+  - generic: 4 行
+  - generic: 4 テーブルに影響
+  - generic: basket_line — 計 1 件変更（更新 1、追加 0、削除 0）
+  - generic: 1 / 1 件表示
+  - table:
+    - rowgroup:
+      - row "区分 basket_id line_no household_id store_id ym product_id department quantity unit_price line_amount coupon_disc claim_manufacturer_id tax_rate":
+        - columnheader "区分"
+        - columnheader "basket_id"
+        - columnheader "line_no"
+        - columnheader "household_id"
+        - columnheader "store_id"
+        - columnheader "ym"
+        - columnheader "product_id"
+        - columnheader "department"
+        - columnheader "quantity"
+        - columnheader "unit_price"
+        - columnheader "line_amount"
+        - columnheader "coupon_disc"
+        - columnheader "claim_manufacturer_id"
+        - columnheader "tax_rate"
+    - rowgroup:
+      - row "更新 33956762175 1 2430 334 2024-10 845193 GROCERY 2 344 688 200→100 5628 0.08":
+        - cell "更新":
+          - generic: 更新
+        - cell "33956762175"
+        - cell "1"
+        - cell "2430"
+        - cell "334"
+        - cell "2024-10"
+        - cell "845193"
+        - cell "GROCERY"
+        - cell "2"
+        - cell "344"
+        - cell "688"
+        - cell "200→100"
+        - cell "5628"
+        - cell "0.08"
+  - generic: basket_total — 計 1 件変更（更新 1、追加 0、削除 0）
+  - generic: 1 / 1 件表示
+  - table:
+    - rowgroup:
+      - row "区分 basket_id household_id store_id sale_date ym subtotal discount tax total":
+        - columnheader "区分"
+        - columnheader "basket_id"
+        - columnheader "household_id"
+        - columnheader "store_id"
+        - columnheader "sale_date"
+        - columnheader "ym"
+        - columnheader "subtotal"
+        - columnheader "discount"
+        - columnheader "tax"
+        - columnheader "total"
+    - rowgroup:
+      - row "更新 33956762175 2430 334 2024-10-01 2024-10 8225 200→100 654→662 8679→8787":
+        - cell "更新":
+          - generic: 更新
+        - cell "33956762175"
+        - cell "2430"
+        - cell "334"
+        - cell "2024-10-01"
+        - cell "2024-10"
+        - cell "8225"
+        - cell "200→100"
+        - cell "654→662"
+        - cell "8679→8787"
+  - generic: member_tier — 計 1 件変更（更新 1、追加 0、削除 0）
+  - generic: 1 / 1 件表示
+  - table:
+    - rowgroup:
+      - row "区分 household_id ym tier qualifying_spend":
+        - columnheader "区分"
+        - columnheader "household_id"
+        - columnheader "ym"
+        - columnheader "tier"
+        - columnheader "qualifying_spend"
+    - rowgroup:
+      - row "更新 2430 2024-10 Bronze 14156→14264":
+        - cell "更新":
+          - generic: 更新
+        - cell "2430"
+        - cell "2024-10"
+        - cell "Bronze"
+        - cell "14156→14264"
+  - generic: manufacturer_claim — 計 1 件変更（更新 1、追加 0、削除 0）
+  - generic: 1 / 1 件表示
+  - table:
+    - rowgroup:
+      - row "区分 claim_id manufacturer_id ym basket_id coupon_upc amount":
+        - columnheader "区分"
+        - columnheader "claim_id"
+        - columnheader "manufacturer_id"
+        - columnheader "ym"
+        - columnheader "basket_id"
+        - columnheader "coupon_upc"
+        - columnheader "amount"
+    - rowgroup:
+      - row "更新 15149 5628 2024-10 33956762175 10000085361 200→100":
+        - cell "更新":
+          - generic: 更新
+        - cell "15149"
+        - cell "5628"
+        - cell "2024-10"
+        - cell "33956762175"
+        - cell "10000085361"
+        - cell "200→100"
