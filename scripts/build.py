@@ -38,7 +38,7 @@ def render(s,lang,image=None):
     fitted(d,80,90,s['title'],1760,54,b=True)
     fitted(d,80,174,s['sub'],1760,29,MUTED)
     d.line((80,230,1840,230),fill=DIM,width=2)
-    text(d,80,1030,'Onizuka Lab  •  Demo revision: 2026-12-20  •  Captures: 2026-12-09',20,MUTED)
+    text(d,80,1030,'Onizuka Lab  •  Demo revision: 2026-12-20  •  Captures: '+s.get('capture_date','2026-12-09'),20,MUTED)
     text(d,1770,1030,s['id']+' / '+str(s.get('scene_count',22)),20,MUTED)
     k=s['kind']
     if k=='hero':
@@ -115,6 +115,7 @@ def render(s,lang,image=None):
         fitted(d,80,978,s.get('note',''),1760,23,TEAL)
     elif k=='results':
         rows=[['計測範囲','Full replay','Ultraverse','高速化率'],['リプレイのみ','459.107 s','0.174 s','2,639×'],['結果生成まで','483.78 s','1.26 s','384×'],['＋チェックポイント読込','533.63 s','58.80 s','9.1×']] if ja else [['Timing boundary','Full replay','Ultraverse','Speedup'],['Replay only','459.107 s','0.174 s','2,639×'],['Through results','483.78 s','1.26 s','384×'],['+ Checkpoint load','533.63 s','58.80 s','9.1×']]
+        rows=s.get('result_rows',rows)
         cols=[100,760,1160,1570]
         for i,row in enumerate(rows):
             y=300+135*i;box(d,(80,y,1840,y+112),CARD)

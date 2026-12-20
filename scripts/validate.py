@@ -20,7 +20,9 @@ for lang in ['ja','en']:
         context=lang+'/'+s['id'];build.render(s,lang,s.get('images',[None])[0])
         if lang=='ja':assert '米' not in s['tts'],s['id']
         for name in s.get('images',[s.get('image')]):
-            if name:assert (P/'captures'/name).is_file()
+            if name:
+                assert (P/'captures'/name).is_file()
+                if lang=='en': assert name.startswith('en_20261220/'), name
     mp4=P/f'media/Ultraverse_Demo_{lang.upper()}.mp4'
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(mp4)]))
     assert {'video','audio','subtitle'}<={x['codec_type'] for x in probe['streams']}

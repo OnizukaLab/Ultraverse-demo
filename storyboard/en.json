@@ -5,6 +5,7 @@
     "sub": "Ultraverse | Database repair and retroactive what-if analysis",
     "voice": "Ultraverse repairs historical mistakes and reconstructs the database that should exist today. Let us see the principle, the technology, and two retail examples.",
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "01",
     "tts": "Ultraverse repairs historical mistakes and reconstructs the database that should exist today. Let us see the principle, the technology, and two retail examples."
   },
@@ -21,6 +22,7 @@
       "Refunds and rebooking may be needed"
     ],
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "02",
     "tts": "Ordinary rollback cannot undo a committed transaction. Consider a double-booked flight seat: deleting one reservation does not fix later bookings or payments. We must identify the downstream effects and the refunds or rebooking required."
   },
@@ -31,6 +33,7 @@
     "voice": "Ultraverse first goes back to a state before the error. It then modifies, inserts, or deletes a historical transaction, and replays affected operations up to the present. This creates a new database universe. Comparing the two present states reveals what must change.",
     "phase": 3,
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "03",
     "tts": "Ultraverse first goes back to a state before the error. It then modifies, inserts, or deletes a historical transaction, and replays affected operations up to the present. This creates a new database universe. Comparing the two present states reveals what must change."
   },
@@ -48,6 +51,7 @@
       "Application logic → SQL procedure"
     ],
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "04",
     "tts": "Inside each transaction, dynamic symbolic execution tracks how database values influence calculations, branches, and updates. It preserves this logic in a compact SQL procedure. When corrected spending crosses a membership threshold, replay can take a different branch and update the tier."
   },
@@ -66,35 +70,37 @@
       "Selective replay of affected work | Parallel replay when independent"
     ],
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "05",
     "tts": "Between transactions, database read and write dependencies identify where changes can propagate. Ultraverse skips unaffected work and runs independent operations in parallel. Combining these two levels preserves application logic while scaling beyond what dynamic symbolic execution alone achieves."
   },
   {
     "kind": "screen",
-    "image": "cap1.png",
+    "image": "en_20261220/s1_setup.png",
     "title": "Demo 1: correct a historical rice price",
     "sub": "Tokyo, October 2024 | 3,285 → 3,787 yen",
     "voice": "Our recorded retail demo covers 2,467 households and about 226,000 transactions after the checkpoint. First, correct the Tokyo rice price from 3,285 to 3,787 yen. Select Ultraverse replay and load the checkpoint. Purchase history stays fixed throughout this analysis.",
-    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "note": "Recorded English UI | December 20, 2026 | Waiting time edited",
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "06",
     "tts": "Our recorded retail demo covers 2,467 households and about 226,000 transactions after the checkpoint. First, correct the Tokyo rice price from 3,285 to 3,787 yen. Select Ultraverse replay and load the checkpoint. Purchase history stays fixed throughout this analysis."
   },
   {
     "kind": "screen_sequence",
     "images": [
-      "run1_0.png",
-      "run1_1.png",
-      "run1_4.png",
-      "result1_0.png"
+      "en_20261220/s1_ready.png",
+      "en_20261220/s1_run.png",
+      "en_20261220/s1_result.png"
     ],
     "title": "Replay the price correction",
-    "sub": "10.352 seconds | 4,823 transactions replayed",
-    "voice": "Start replay. The recorded run processed 4,823 transactions in 10.352 seconds, changing 76 rows across six tables. Loading time is excluded. Waiting has been shortened in this video.",
-    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "sub": "5.625 seconds | 4,823 transactions replayed",
+    "voice": "Start replay. This run processed 4,823 transactions in 5.625 seconds, changing 76 rows across six tables. Loading time is excluded. Waiting has been shortened in this video.",
+    "note": "Recorded English UI | December 20, 2026 | Waiting time edited",
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "07",
-    "tts": "Start replay. The recorded run processed 4,823 transactions in 10.352 seconds, changing 76 rows across six tables. Loading time is excluded. Waiting has been shortened in this video."
+    "tts": "Start replay. This run processed 4,823 transactions in 5.625 seconds, changing 76 rows across six tables. Loading time is excluded. Waiting has been shortened in this video."
   },
   {
     "kind": "cards",
@@ -120,57 +126,84 @@
       ]
     ],
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "08",
     "tts": "For household 1870, spending rises above twenty thousand yen. Bronze becomes Silver, a new 150-yen coupon appears, and the next month's payment falls from 5,022 to 4,860 yen. These are the downstream outcomes that require correction."
   },
   {
     "kind": "screen",
-    "image": "scenario3_1.png",
+    "image": "en_20261220/s3_setup.png",
     "title": "Demo 2: remove a duplicate coupon redemption",
     "sub": "Scenario 3 | Compare Ultraverse with full replay",
     "voice": "Next, delete a duplicate coupon redemption. We compare selective and full replay using the same checkpoint and correction.",
-    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "note": "Recorded English UI | December 20, 2026 | Waiting time edited",
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "09",
     "tts": "Next, delete a duplicate coupon redemption. We compare selective and full replay using the same checkpoint and correction."
   },
   {
     "kind": "screen_sequence",
     "images": [
-      "run3_0.png",
-      "run3_1.png",
-      "run3_2.png",
-      "run3_3.png",
-      "run3_4.png",
-      "run3_5.png"
+      "en_20261220/s3_ready.png",
+      "en_20261220/s3_result.png"
     ],
     "title": "Ultraverse replays just 68 transactions",
-    "sub": "Replay: 0.174 s | Replay start to displayed results: 1.26 s",
-    "voice": "Ultraverse replays only 68 transactions. Replay takes 0.174 seconds, or 1.26 seconds through result generation, excluding checkpoint loading.",
-    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "sub": "Replay: 0.131 s | Replay start to results: 0.89 s",
+    "voice": "Ultraverse replays only 68 transactions. Replay takes 0.131 seconds, or 0.89 seconds through result generation, excluding checkpoint loading.",
+    "note": "Recorded English UI | December 20, 2026 | Waiting time edited",
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "10",
-    "tts": "Ultraverse replays only 68 transactions. Replay takes 0.174 seconds, or 1.26 seconds through result generation, excluding checkpoint loading."
+    "tts": "Ultraverse replays only 68 transactions. Replay takes 0.131 seconds, or 0.89 seconds through result generation, excluding checkpoint loading."
   },
   {
     "kind": "screen",
-    "image": "baseline_progress1_0.png",
+    "image": "en_20261220/s3_detail.png",
     "title": "Repair payments and manufacturer settlement",
     "sub": "Duplicate discount: 200 → 100 yen | Payment: 8,679 → 8,787 yen",
     "voice": "The discount changes from two hundred to one hundred yen. Payment becomes 8,787 yen, and spending and manufacturer settlement change too: four affected rows in total.",
-    "note": "Recorded Japanese UI | English explanation | Waiting time edited",
+    "note": "Recorded English UI | December 20, 2026 | Waiting time edited",
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "11",
     "tts": "The discount changes from two hundred to one hundred yen. Payment becomes 8,787 yen, and spending and manufacturer settlement change too: four affected rows in total."
   },
   {
     "kind": "results",
     "title": "Performance depends on the timing boundary",
-    "sub": "Scenario 3 | Recorded December 9, 2026 | One run per mode",
-    "voice": "Full replay produces the same four displayed changes. Through result generation, this single recorded comparison shows a 384-fold speedup. Including checkpoint loading, it is 9.1-fold. Pre-analysis and initial database creation are excluded; whole-database equality was not independently verified.",
+    "sub": "Scenario 3 | Recorded December 20, 2026 | One run per mode",
+    "voice": "Full replay produces the same four displayed changes. Through result generation, this recorded comparison shows about a 308-fold speedup. Including checkpoint loading, it is 7.5-fold. Pre-analysis and initial database creation are excluded; whole-database equality was not independently verified.",
     "scene_count": 13,
+    "capture_date": "2026-12-20",
+    "result_rows": [
+      [
+        "Timing boundary",
+        "Full replay",
+        "Ultraverse",
+        "Speedup"
+      ],
+      [
+        "Replay only",
+        "254.608 s",
+        "0.131 s",
+        "1,944×"
+      ],
+      [
+        "Through results",
+        "273.68 s",
+        "0.89 s",
+        "308×"
+      ],
+      [
+        "+ Checkpoint load",
+        "310.22 s",
+        "41.18 s",
+        "7.5×"
+      ]
+    ],
     "id": "12",
-    "tts": "Full replay produces the same four displayed changes. Through result generation, this single recorded comparison shows a 384-fold speedup. Including checkpoint loading, it is 9.1-fold. Pre-analysis and initial database creation are excluded; whole-database equality was not independently verified."
+    "tts": "Full replay produces the same four displayed changes. Through result generation, this recorded comparison shows about a 308-fold speedup. Including checkpoint loading, it is 7.5-fold. Pre-analysis and initial database creation are excluded; whole-database equality was not independently verified."
   },
   {
     "kind": "end",
@@ -183,6 +216,7 @@
       "Execute real-world refunds and notifications separately"
     ],
     "scene_count": 13,
+    "capture_date": "2026-12-20",
     "id": "13",
     "tts": "The benefit is identifying compensation targets from transaction history, within the recorded and replayable scope. Actual refunds, rebooking, and notifications still need separate execution. Ultraverse shows which database outcomes must be repaired."
   }

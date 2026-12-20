@@ -79,77 +79,77 @@ Purchase history stays fixed throughout this analysis.
 Start replay.
 
 21
-00:02:00,300 --> 00:02:10,724
-The recorded run processed 4,823 transactions in 10.352 seconds, changing 76 rows across six tables.
+00:02:00,300 --> 00:02:10,424
+This run processed 4,823 transactions in 5.625 seconds, changing 76 rows across six tables.
 
 22
-00:02:10,725 --> 00:02:13,199
+00:02:10,425 --> 00:02:12,899
 Loading time is excluded.
 
 23
-00:02:13,200 --> 00:02:16,125
+00:02:12,900 --> 00:02:15,825
 Waiting has been shortened in this video.
 
 24
-00:02:17,308 --> 00:02:22,482
+00:02:17,017 --> 00:02:22,191
 For household 1870, spending rises above twenty thousand yen.
 
 25
-00:02:22,483 --> 00:02:32,807
+00:02:22,192 --> 00:02:32,516
 Bronze becomes Silver, a new 150-yen coupon appears, and the next month's payment falls from 5,022 to 4,860 yen.
 
 26
-00:02:32,808 --> 00:02:36,696
+00:02:32,517 --> 00:02:36,404
 These are the downstream outcomes that require correction.
 
 27
-00:02:37,850 --> 00:02:41,462
+00:02:37,558 --> 00:02:41,170
 Next, delete a duplicate coupon redemption.
 
 28
-00:02:41,462 --> 00:02:46,475
+00:02:41,171 --> 00:02:46,183
 We compare selective and full replay using the same checkpoint and correction.
 
 29
-00:02:47,642 --> 00:02:51,503
+00:02:47,350 --> 00:02:51,211
 Ultraverse replays only 68 transactions.
 
 30
-00:02:51,504 --> 00:03:00,204
-Replay takes 0.174 seconds, or 1.26 seconds through result generation, excluding checkpoint loading.
+00:02:51,212 --> 00:02:59,925
+Replay takes 0.131 seconds, or 0.89 seconds through result generation, excluding checkpoint loading.
 
 31
-00:03:01,392 --> 00:03:05,178
+00:03:01,100 --> 00:03:04,886
 The discount changes from two hundred to one hundred yen.
 
 32
-00:03:05,179 --> 00:03:14,304
+00:03:04,887 --> 00:03:14,012
 Payment becomes 8,787 yen, and spending and manufacturer settlement change too: four affected rows in total.
 
 33
-00:03:15,475 --> 00:03:19,399
+00:03:15,183 --> 00:03:19,107
 Full replay produces the same four displayed changes.
 
 34
-00:03:19,400 --> 00:03:26,136
-Through result generation, this single recorded comparison shows a 384-fold speedup.
+00:03:19,108 --> 00:03:25,382
+Through result generation, this recorded comparison shows about a 308-fold speedup.
 
 35
-00:03:26,138 --> 00:03:30,286
-Including checkpoint loading, it is 9.1-fold.
+00:03:25,383 --> 00:03:29,570
+Including checkpoint loading, it is 7.5-fold.
 
 36
-00:03:30,288 --> 00:03:37,888
+00:03:29,571 --> 00:03:37,171
 Pre-analysis and initial database creation are excluded; whole-database equality was not independently verified.
 
 37
-00:03:39,100 --> 00:03:46,449
+00:03:38,350 --> 00:03:45,699
 The benefit is identifying compensation targets from transaction history, within the recorded and replayable scope.
 
 38
-00:03:46,450 --> 00:03:52,149
+00:03:45,700 --> 00:03:51,399
 Actual refunds, rebooking, and notifications still need separate execution.
 
 39
-00:03:52,150 --> 00:03:56,375
+00:03:51,400 --> 00:03:55,625
 Ultraverse shows which database outcomes must be repaired.

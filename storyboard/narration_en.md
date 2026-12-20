@@ -24,7 +24,7 @@ Our recorded retail demo covers 2,467 households and about 226,000 transactions 
 
 ## 07. Replay the price correction
 
-Start replay. The recorded run processed 4,823 transactions in 10.352 seconds, changing 76 rows across six tables. Loading time is excluded. Waiting has been shortened in this video.
+Start replay. This run processed 4,823 transactions in 5.625 seconds, changing 76 rows across six tables. Loading time is excluded. Waiting has been shortened in this video.
 
 ## 08. A correction reaches the following month
 
@@ -36,7 +36,7 @@ Next, delete a duplicate coupon redemption. We compare selective and full replay
 
 ## 10. Ultraverse replays just 68 transactions
 
-Ultraverse replays only 68 transactions. Replay takes 0.174 seconds, or 1.26 seconds through result generation, excluding checkpoint loading.
+Ultraverse replays only 68 transactions. Replay takes 0.131 seconds, or 0.89 seconds through result generation, excluding checkpoint loading.
 
 ## 11. Repair payments and manufacturer settlement
 
@@ -44,7 +44,7 @@ The discount changes from two hundred to one hundred yen. Payment becomes 8,787 
 
 ## 12. Performance depends on the timing boundary
 
-Full replay produces the same four displayed changes. Through result generation, this single recorded comparison shows a 384-fold speedup. Including checkpoint loading, it is 9.1-fold. Pre-analysis and initial database creation are excluded; whole-database equality was not independently verified.
+Full replay produces the same four displayed changes. Through result generation, this recorded comparison shows about a 308-fold speedup. Including checkpoint loading, it is 7.5-fold. Pre-analysis and initial database creation are excluded; whole-database equality was not independently verified.
 
 ## 13. Go back. Repair. Return to a new present.
 

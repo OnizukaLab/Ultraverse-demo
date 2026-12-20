@@ -1,0 +1,145 @@
+- banner:
+  - generic: U
+  - 'heading "Ultraverse: Retail Loyalty Retroactive Operation Demo" [level=1]'
+  - paragraph: Retroactive What-if Analysis on dunnhumby The Complete Journey × Japan e-Stat Retail Rice Prices
+  - group "Language":
+    - button "EN"
+    - button "日本語"
+  - generic: DB Ready
+  - navigation:
+    - button "Dataset Description"
+    - button "DB Creation"
+    - button "What-if Analysis"
+- main:
+  - button "Scenario 1"
+  - button "Scenario 2"
+  - button "Scenario 3"
+  - generic: Delete Specific Transaction
+  - 'heading "Scenario 3: Fraudulent Duplicate Coupon Redemption Removal" [level=2]'
+  - paragraph: Household 2430 fraudulently presented the same manufacturer coupon (10000085361) twice on basket 33956762175 (GID 891). Retroactively deleting this fraudulent transaction restores basket totals, monthly spend, loyalty points, and manufacturer settlement claims.
+  - generic: "Execution Mode:"
+  - radio "Ultraverse replay"
+  - text: Ultraverse replay
+  - radio "full-replay" [checked]
+  - text: full-replay
+  - button "Load Checkpoint"
+  - generic: Replay Completed
+  - generic: "Elapsed: 254.6s"
+  - generic: "full-replay completed! Total time: 254.608s (225,612 / 225,613 tx executed, 4 rows changed)"
+  - heading "Scenario 3 Results (full-replay, completed 10:49:03)" [level=2]
+  - generic: Execution Mode
+  - generic: full-replay
+  - generic: Delete Specific Transaction
+  - generic: Total Replay Time
+  - generic: 254.608s
+  - generic: Wall time 273.68s
+  - generic: Replayed Transactions
+  - generic: 225,612
+  - generic: 100.00% of 225,613 total
+  - generic: Changed Records
+  - generic: 4 rows
+  - generic: 4 table(s) affected
+  - generic: basket_line — 1 changed (Update 1, Insert 0, Delete 0)
+  - generic: Showing 1 / 1
+  - table:
+    - rowgroup:
+      - row "Type basket_id line_no household_id store_id ym product_id department quantity unit_price line_amount coupon_disc claim_manufacturer_id tax_rate":
+        - columnheader "Type"
+        - columnheader "basket_id"
+        - columnheader "line_no"
+        - columnheader "household_id"
+        - columnheader "store_id"
+        - columnheader "ym"
+        - columnheader "product_id"
+        - columnheader "department"
+        - columnheader "quantity"
+        - columnheader "unit_price"
+        - columnheader "line_amount"
+        - columnheader "coupon_disc"
+        - columnheader "claim_manufacturer_id"
+        - columnheader "tax_rate"
+    - rowgroup:
+      - row "Update 33956762175 1 2430 334 2024-10 845193 GROCERY 2 344 688 200→100 5628 0.08":
+        - cell "Update":
+          - generic: Update
+        - cell "33956762175"
+        - cell "1"
+        - cell "2430"
+        - cell "334"
+        - cell "2024-10"
+        - cell "845193"
+        - cell "GROCERY"
+        - cell "2"
+        - cell "344"
+        - cell "688"
+        - cell "200→100"
+        - cell "5628"
+        - cell "0.08"
+  - generic: basket_total — 1 changed (Update 1, Insert 0, Delete 0)
+  - generic: Showing 1 / 1
+  - table:
+    - rowgroup:
+      - row "Type basket_id household_id store_id sale_date ym subtotal discount tax total":
+        - columnheader "Type"
+        - columnheader "basket_id"
+        - columnheader "household_id"
+        - columnheader "store_id"
+        - columnheader "sale_date"
+        - columnheader "ym"
+        - columnheader "subtotal"
+        - columnheader "discount"
+        - columnheader "tax"
+        - columnheader "total"
+    - rowgroup:
+      - row "Update 33956762175 2430 334 2024-10-01 2024-10 8225 200→100 654→662 8679→8787":
+        - cell "Update":
+          - generic: Update
+        - cell "33956762175"
+        - cell "2430"
+        - cell "334"
+        - cell "2024-10-01"
+        - cell "2024-10"
+        - cell "8225"
+        - cell "200→100"
+        - cell "654→662"
+        - cell "8679→8787"
+  - generic: member_tier — 1 changed (Update 1, Insert 0, Delete 0)
+  - generic: Showing 1 / 1
+  - table:
+    - rowgroup:
+      - row "Type household_id ym tier qualifying_spend":
+        - columnheader "Type"
+        - columnheader "household_id"
+        - columnheader "ym"
+        - columnheader "tier"
+        - columnheader "qualifying_spend"
+    - rowgroup:
+      - row "Update 2430 2024-10 Bronze 14156→14264":
+        - cell "Update":
+          - generic: Update
+        - cell "2430"
+        - cell "2024-10"
+        - cell "Bronze"
+        - cell "14156→14264"
+  - generic: manufacturer_claim — 1 changed (Update 1, Insert 0, Delete 0)
+  - generic: Showing 1 / 1
+  - table:
+    - rowgroup:
+      - row "Type claim_id manufacturer_id ym basket_id coupon_upc amount":
+        - columnheader "Type"
+        - columnheader "claim_id"
+        - columnheader "manufacturer_id"
+        - columnheader "ym"
+        - columnheader "basket_id"
+        - columnheader "coupon_upc"
+        - columnheader "amount"
+    - rowgroup:
+      - row "Update 15149 5628 2024-10 33956762175 10000085361 200→100":
+        - cell "Update":
+          - generic: Update
+        - cell "15149"
+        - cell "5628"
+        - cell "2024-10"
+        - cell "33956762175"
+        - cell "10000085361"
+        - cell "200→100"

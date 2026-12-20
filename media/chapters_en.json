@@ -31,36 +31,36 @@
   },
   {
     "start_s": 118.375,
-    "duration_s": 18.833333333333332,
+    "duration_s": 18.541666666666668,
     "title": "Replay the price correction"
   },
   {
-    "start_s": 137.20833333333334,
+    "start_s": 136.91666666666666,
     "duration_s": 20.541666666666668,
     "title": "A correction reaches the following month"
   },
   {
-    "start_s": 157.75,
+    "start_s": 157.45833333333331,
     "duration_s": 9.791666666666666,
     "title": "Demo 2: remove a duplicate coupon redemption"
   },
   {
-    "start_s": 167.54166666666666,
+    "start_s": 167.24999999999997,
     "duration_s": 13.75,
     "title": "Ultraverse replays just 68 transactions"
   },
   {
-    "start_s": 181.29166666666666,
+    "start_s": 180.99999999999997,
     "duration_s": 14.083333333333334,
     "title": "Repair payments and manufacturer settlement"
   },
   {
-    "start_s": 195.375,
-    "duration_s": 23.625,
+    "start_s": 195.08333333333331,
+    "duration_s": 23.166666666666668,
     "title": "Performance depends on the timing boundary"
   },
   {
-    "start_s": 219.0,
+    "start_s": 218.24999999999997,
     "duration_s": 18.458333333333332,
     "title": "Go back. Repair. Return to a new present."
   }

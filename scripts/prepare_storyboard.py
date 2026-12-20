@@ -90,6 +90,8 @@ add('end',
 'Within a transaction: preserve calculations and branches','Between transactions: selective and parallel replay','External notifications and payments need separate compensation']))
 from shorten_storyboard import shorten
 scenes={lang:shorten(ss,lang) for lang,ss in scenes.items()}
+from english_recording import update
+scenes["en"]=update(scenes["en"])
 for lang,ss in scenes.items():
     for i,s in enumerate(ss):
         s['id']=f'{i+1:02}'

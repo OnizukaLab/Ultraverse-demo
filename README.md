@@ -17,7 +17,7 @@ English and Japanese narrated videos explaining **retroactive database repair** 
 | English | [▶ Watch in English](https://onizukalab.github.io/Ultraverse-demo/en.html) | [English transcript](storyboard/narration_en.md) | [English SRT](media/Ultraverse_Demo_EN.srt) |
 | Japanese | [▶ 日本語版を再生](https://onizukalab.github.io/Ultraverse-demo/ja.html) | [Japanese transcript](storyboard/narration_ja.md) | [Japanese SRT](media/Ultraverse_Demo_JA.srt) |
 
-Videos use 1920 × 1080 H.264 video, AAC narration, and an optional embedded subtitle track. The playback pages provide native browser controls and WebVTT captions. MP4 downloads are also available from each player. The English edition has English narration, diagrams, headings, and explanatory overlays; recorded application screens retain the original Japanese UI. Both editions reuse the same recorded results.
+Videos use 1920 × 1080 H.264 video, AAC narration, and an optional embedded subtitle track. The playback pages provide native browser controls and WebVTT captions. MP4 downloads are also available from each player. The English edition uses newly captured **English application screens**, English narration, diagrams, and captions. The Japanese edition retains its Japanese UI recording. Each edition reports measurements from its own capture session.
 
 Duration: **3 minutes 57 seconds (English)** and **3 minutes 56 seconds (Japanese)**. Both editions keep the technical introduction and focus the demonstrations on operations and outcomes.
 
@@ -33,14 +33,24 @@ The conceptual diagrams explain the approach, rather than exposing the exact que
 
 ## Recorded demonstrations
 
-The UI evidence was captured on **December 9, 2026**, at the retail demonstration deployed at `http://winterstar.org:8080/`. This revision was prepared on **December 20, 2026**. The new videos do not claim a fresh benchmark run.
+The **English UI was re-recorded on December 20, 2026**, with fresh runs of Scenario 1 and both Scenario 3 replay modes at the [live retail demo](http://winterstar.org:8080/). The Japanese video retains its **December 9, 2026** recording. These are individual demonstration runs, not the paper's benchmark evaluation.
 
 The workload combines dunnhumby *The Complete Journey* shopping histories with Japanese e-Stat rice prices and modeled rice purchases. It covers 2,467 households and 225,613 post-checkpoint transactions. Purchase history is held fixed: this is business-logic/database recomputation, not a causal demand forecast.
 
-- **Price correction (Scenario 1):** October 2024, Tokyo, 3,285 → 3,787 yen. Recorded replay: 10.352 s; 4,823 transactions (2.14%); 76 changed rows across six tables. The example shows spending crossing the membership threshold and affecting a subsequent coupon and payment.
+- **Price correction (Scenario 1):** October 2024, Tokyo, 3,285 → 3,787 yen. English recording: 5.625 s replay (7.64 s through results; checkpoint load 46.80 s). Japanese recording: 10.352 s replay; 4,823 transactions (2.14%); 76 changed rows across six tables. The example shows spending crossing the membership threshold and affecting a subsequent coupon and payment.
 - **Duplicate coupon removal (Scenario 3):** Compare selective replay with full replay using the same correction and checkpoint.
 
-### Scenario 3: measured timing boundaries
+### Scenario 3: English recording (December 20, 2026)
+
+| Timing boundary | Full replay | Ultraverse | Speedup |
+| --- | ---: | ---: | ---: |
+| Replay only | 254.608 s | 0.131 s | 1,943.6× |
+| Replay start through result generation | 273.680 s | 0.890 s | 307.5× |
+| Result generation plus checkpoint loading | 310.220 s | 41.180 s | 7.5× |
+
+Full replay executed 225,612 transactions; Ultraverse executed 68. Checkpoint loading took 36.54 s and 40.29 s, respectively; the selective mode performs prepare-unique concurrently during loading. Each mode was run once. The four displayed changed rows matched exactly; whole-database equality was not independently verified. Initial database construction and pre-analysis are excluded. See [measurement record](evidence/measurements_en_20261220.json) and [English UI captures](captures/en_20261220/).
+
+### Scenario 3: Japanese recording (December 9, 2026)
 
 | Timing boundary | Full replay | Ultraverse | Speedup |
 | --- | ---: | ---: | ---: |
@@ -102,6 +112,7 @@ python scripts/build.py --lang all --frames-only
 
 - `scripts/prepare_storyboard.py`: bilingual narration and scene definitions.
 - `scripts/shorten_storyboard.py`: shared 13-scene edit and concise narration for both 3–4 minute editions.
+- `scripts/english_recording.py`: English UI capture mapping and narration generated from the December 20 measurements.
 - `scripts/build.py`: diagrams, synthesized narration, timed subtitles, and video assembly.
 - `storyboard/{ja,en}.json`: generated scene specifications; `voice` is the human-readable transcript and `tts` is pronunciation-controlled speech input.
 - `captures/`: unchanged screenshots used in the recorded demonstration.

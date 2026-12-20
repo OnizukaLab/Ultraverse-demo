@@ -1,0 +1,30 @@
+{
+  "capture_date": "2026-12-20",
+  "language": "en",
+  "source": "http://winterstar.org:8080/",
+  "s1": {
+    "checkpoint_s": 46.8,
+    "replay_s": 5.625,
+    "wall_s": 7.64,
+    "transactions": 4823,
+    "rows": 76
+  },
+  "s3_ultraverse": {
+    "checkpoint_s": 40.29,
+    "replay_s": 0.131,
+    "wall_s": 0.89,
+    "transactions": 68,
+    "rows": 4
+  },
+  "s3_full": {
+    "checkpoint_s": 36.54,
+    "replay_s": 254.608,
+    "wall_s": 273.68,
+    "transactions": 225612,
+    "rows": 4
+  },
+  "displayed_rows_match": true,
+  "whole_database_equality_verified": false,
+  "runs_per_mode": 1,
+  "notes": "Wall time is replay start through result generation; excludes checkpoint loading. Full replay count excludes deleted transaction. Initial database construction and pre-analysis excluded; selective checkpoint loading includes concurrent prepare-unique."
+}
