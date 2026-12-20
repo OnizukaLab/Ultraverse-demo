@@ -54,27 +54,33 @@ The videos assemble original screenshots and sequential UI captures. Waiting tim
 
 ## Benefits of Ultraverse for database repair
 
-In real-world database applications, cancelling an erroneous historical transaction is often insufficient. Its effects on subsequent transactions must also be identified so that appropriate compensation can be carried out.
+In real-world database applications, cancelling an erroneous historical transaction is often insufficient. Its effects on subsequent transactions must also be comprehensively identified so that appropriate compensation can be carried out.
 
-The following are **candidate applications, not implemented Ultraverse deployments**. The impact paths illustrate how a correction can affect later business outcomes.
+| Application | Error or correction | Forward impact | Compensation targets | Evidence / official source |
+| --- | --- | --- | --- | --- |
+| **Medical insurance (Medicare Part D)** | Cancellation of a duplicate prescription claim | Accumulated out-of-pocket spending → later claims' cost-sharing → plan, manufacturer, and government settlement amounts | Additional charges, refunds, and revised settlements | [CMS: prescription drug event adjustments, deletions, and restacking][cms] |
+| **Nursery admission allocation** | Incorrectly reported admission capacity | Admission selection → other applicants' placements → second-round vacancies | Additional offers, placement changes, and renewed notifications | [Toyohashi: additional admission offers and placement changes, December 25, 2024][toyohashi] |
+| **Manufacturing** | Correction of historical raw-material purchase costs | Raw-material inventory valuation → manufactured-product costs → cost of goods sold and profit | Corrected inventory valuations and accounting entries | [ERPNext: Repost Item Valuation][erp-repost]; [Stock Value Comparison, §5: propagation to manufactured items and other warehouses][erp-propagation] |
 
-| Application | Error or correction | Forward impact | Compensation targets |
-| --- | --- | --- | --- |
-| **Airline double booking** | An incorrect seat reservation | Seat availability → subsequent reservations | Rebooking and refunds |
-| **University laboratory assignment** | A grade correction following an appeal | Student ranking → laboratory assignment → other students' assignments | Corrected assignments and renewed notifications |
-| **Nursery admission allocation** | Incorrectly registered admission capacity | Admission selection → other applicants' placements → second-round vacancies | Additional offers and changed placements |
+These sources document actual needs for retroactive correction. CMS describes recalculation and restacking after retroactive claim changes, including updates to accumulated spending and beneficiary refunds. Toyohashi reported incorrect capacity at **8 of 66 facilities**, requiring **57 additional offers** and **32 moves to higher-preference facilities**, with renewed notifications. ERPNext documents retrospective stock valuation and accounting reposting, including propagation to manufactured items and transferred stock. The table summarizes candidate Ultraverse applications; it does **not** claim that these organizations use Ultraverse. The duplicate-claim and purchase-cost corrections are illustrative scenarios grounded in the documented repair mechanisms.
 
-For a concrete example, Toyohashi reported in December 2024 that admission capacity had been incorrectly registered at **eight nursery facilities**, resulting in **57 additional offers** and **32 placement changes**. [Official city announcement][toyohashi]
+**Conventional approaches** require developers to anticipate propagation paths and implement compensation logic for each exceptional situation, creating a risk of overlooking unexpected consequences. Existing domain-specific repair mechanisms, such as those documented above, already address some cases.
 
-Traditionally, developers must anticipate how each exceptional situation propagates and design its compensation logic. Complex transaction dependencies create a risk of overlooking affected operations or people.
+**Ultraverse** analyzes transaction dependencies and uses **Rollback → Retroactive Action → Redo** to generate the database state that should have resulted. **Forward Impact Analysis** traces consequences from the corrected past to the present. Comparing the reconstructed state with the current state identifies the outcomes requiring compensation.
 
-Ultraverse uses **Rollback → Retroactive Action → Redo**, guided by **Forward Impact Analysis**, to reconstruct the consequences from the corrected past to the present and generate the database state that should have resulted. Comparing this reconstructed state with the current state identifies the changes requiring compensation.
+**Its essential benefit is identifying what must be compensated accurately and comprehensively within the recorded, replayable scope, without requiring developers to anticipate every propagation path for each error type.** Ultraverse thus provides a general foundation for supporting correct compensation, in addition to database repair. Real-world refunds, notifications, and other compensation still require separate execution and domain-specific decisions; completeness depends on which operations are recorded and can be replayed.
 
-**Ultraverse's essential benefit extends beyond repairing the database: transaction history enables comprehensive identification of compensation targets within the recorded, replayable scope, without relying on developers to anticipate every propagation path for each error type.**
+### Evidence URLs
 
-Real-world compensation—such as rebooking passengers, issuing refunds, or notifying students and applicants—still requires separate execution and domain-specific decisions. **The completeness of impact identification depends on which operations are recorded and can be replayed.**
+- **CMS — Reporting Requirements for Prescription Drug Event Adjustments and Deletions:** https://www.cms.gov/files/document/reporting-requirements-prescription-drug-event-adjustments-deletions-g-pdf.pdf
+- **Toyohashi — December 25, 2024 announcement (PDF):** [Official city announcement][toyohashi]
+- **ERPNext — Repost Item Valuation:** https://docs.frappe.io/erpnext/repost-item-valuation
+- **ERPNext — Stock Value Comparison:** https://docs.frappe.io/erpnext/stock-value-comparison
 
+[cms]: https://www.cms.gov/files/document/reporting-requirements-prescription-drug-event-adjustments-deletions-g-pdf.pdf
 [toyohashi]: https://www.city.toyohashi.lg.jp/secure/113584/20241225_%E4%BF%9D%E8%82%B2%E5%9C%92%E7%AD%89%E3%81%AE%E4%BB%A4%E5%92%8C7%E5%B9%B44%E6%9C%88%E5%85%A5%E5%9C%92%E8%80%85%E3%81%AE%E4%B8%80%E6%AC%A1%E9%81%B8%E8%80%83%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E8%BF%BD%E5%8A%A0%E5%86%85%E5%AE%9A%E7%AD%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.pdf
+[erp-repost]: https://docs.frappe.io/erpnext/repost-item-valuation
+[erp-propagation]: https://docs.frappe.io/erpnext/stock-value-comparison
 
 ## Rebuild or edit
 
