@@ -1,112 +1,67 @@
 [
   {
     "start_s": 0,
-    "duration_s": 21.583333333333332,
+    "duration_s": 12.125,
     "title": "Repair the past. Recompute the present."
   },
   {
-    "start_s": 21.583333333333332,
-    "duration_s": 26.958333333333332,
-    "title": "Commit is the boundary of ordinary rollback"
-  },
-  {
-    "start_s": 48.541666666666664,
-    "duration_s": 23.166666666666668,
+    "start_s": 12.125,
+    "duration_s": 17.375,
     "title": "Example: a double-booked flight seat"
   },
   {
-    "start_s": 71.70833333333333,
-    "duration_s": 21.166666666666668,
-    "title": "1. Go back in the past"
+    "start_s": 29.5,
+    "duration_s": 20.125,
+    "title": "Go back → repair → return to a new present"
   },
   {
-    "start_s": 92.875,
-    "duration_s": 18.291666666666668,
-    "title": "2. Repair the past transaction"
-  },
-  {
-    "start_s": 111.16666666666667,
-    "duration_s": 20.166666666666668,
-    "title": "3. Go back to the future"
-  },
-  {
-    "start_s": 131.33333333333334,
-    "duration_s": 21.583333333333332,
+    "start_s": 49.625,
+    "duration_s": 21.291666666666668,
     "title": "Technology 1: dependencies inside a transaction"
   },
   {
-    "start_s": 152.91666666666669,
-    "duration_s": 26.541666666666668,
-    "title": "Re-evaluate branches, not just values"
-  },
-  {
-    "start_s": 179.45833333333334,
-    "duration_s": 23.791666666666668,
+    "start_s": 70.91666666666667,
+    "duration_s": 21.125,
     "title": "Technology 2: dependencies between transactions"
   },
   {
-    "start_s": 203.25,
-    "duration_s": 28.041666666666668,
-    "title": "Two levels of analysis enable scalability"
-  },
-  {
-    "start_s": 231.29166666666666,
-    "duration_s": 30.041666666666668,
-    "title": "Demo: repairing retail transaction history"
-  },
-  {
-    "start_s": 261.3333333333333,
-    "duration_s": 12.166666666666666,
+    "start_s": 92.04166666666667,
+    "duration_s": 26.333333333333332,
     "title": "Demo 1: correct a historical rice price"
   },
   {
-    "start_s": 273.5,
-    "duration_s": 16.916666666666668,
-    "title": "Select the transactions that need replay"
-  },
-  {
-    "start_s": 290.4166666666667,
-    "duration_s": 16.916666666666668,
+    "start_s": 118.375,
+    "duration_s": 18.833333333333332,
     "title": "Replay the price correction"
   },
   {
-    "start_s": 307.33333333333337,
-    "duration_s": 20.75,
+    "start_s": 137.20833333333334,
+    "duration_s": 20.541666666666668,
     "title": "A correction reaches the following month"
   },
   {
-    "start_s": 328.08333333333337,
-    "duration_s": 11.25,
+    "start_s": 157.75,
+    "duration_s": 9.791666666666666,
     "title": "Demo 2: remove a duplicate coupon redemption"
   },
   {
-    "start_s": 339.33333333333337,
-    "duration_s": 19.625,
+    "start_s": 167.54166666666666,
+    "duration_s": 13.75,
     "title": "Ultraverse replays just 68 transactions"
   },
   {
-    "start_s": 358.95833333333337,
-    "duration_s": 17.5,
+    "start_s": 181.29166666666666,
+    "duration_s": 14.083333333333334,
     "title": "Repair payments and manufacturer settlement"
   },
   {
-    "start_s": 376.45833333333337,
-    "duration_s": 21.833333333333332,
-    "title": "Full replay executes 225,612 transactions"
-  },
-  {
-    "start_s": 398.2916666666667,
-    "duration_s": 22.208333333333332,
-    "title": "Full replay produces the same four displayed changes"
-  },
-  {
-    "start_s": 420.5,
-    "duration_s": 27.958333333333332,
+    "start_s": 195.375,
+    "duration_s": 23.625,
     "title": "Performance depends on the timing boundary"
   },
   {
-    "start_s": 448.4583333333333,
-    "duration_s": 31.125,
+    "start_s": 219.0,
+    "duration_s": 18.458333333333332,
     "title": "Go back. Repair. Return to a new present."
   }
 ]

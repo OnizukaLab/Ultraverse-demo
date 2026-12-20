@@ -1,20 +1,20 @@
 {
   "ja": {
-    "duration_s": 533.713333,
-    "bytes": 11991710,
+    "duration_s": 236.128,
+    "bytes": 5325592,
     "video": "1920x1080 H.264, 24 fps",
     "audio": "AAC",
-    "subtitle_cues": 74,
+    "subtitle_cues": 33,
     "full_media_decode": "passed",
     "scene_text_bounds": "passed",
     "pronunciation_input": "コメ; no 米 in Japanese TTS input"
   },
   "en": {
-    "duration_s": 479.629667,
-    "bytes": 10635033,
+    "duration_s": 237.501667,
+    "bytes": 5344597,
     "video": "1920x1080 H.264, 24 fps",
     "audio": "AAC",
-    "subtitle_cues": 81,
+    "subtitle_cues": 39,
     "full_media_decode": "passed",
     "scene_text_bounds": "passed",
     "pronunciation_input": "English"

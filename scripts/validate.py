@@ -15,7 +15,7 @@ def checked(self,xy,text,*args,**kwargs):
 ImageDraw.ImageDraw.multiline_text=checked
 for lang in ['ja','en']:
     scenes=json.loads((P/f'storyboard/{lang}.json').read_text())
-    assert len(scenes)==22
+    assert len(scenes)==13
     for s in scenes:
         context=lang+'/'+s['id'];build.render(s,lang,s.get('images',[None])[0])
         if lang=='ja':assert '米' not in s['tts'],s['id']
@@ -27,6 +27,7 @@ for lang in ['ja','en']:
     v=next(x for x in probe['streams'] if x['codec_type']=='video')
     assert (v['width'],v['height'])==(1920,1080)
     total=float(probe['format']['duration'])
+    assert 180 <= total <= 240, (lang,total)
     chapters=json.loads((P/f'media/chapters_{lang}.json').read_text())
     assert abs(sum(c['duration_s'] for c in chapters)-total)<.1
     srt=(P/f'media/Ultraverse_Demo_{lang.upper()}.srt').read_text()

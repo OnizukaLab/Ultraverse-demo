@@ -19,7 +19,7 @@ English and Japanese narrated videos explaining **retroactive database repair** 
 
 Videos use 1920 × 1080 H.264 video, AAC narration, and an optional embedded subtitle track. The playback pages provide native browser controls and WebVTT captions. MP4 downloads are also available from each player. The English edition has English narration, diagrams, headings, and explanatory overlays; recorded application screens retain the original Japanese UI. Both editions reuse the same recorded results.
 
-Duration: approximately **8 minutes (English)** and **8 minutes 54 seconds (Japanese)**.
+Duration: **3 minutes 57 seconds (English)** and **3 minutes 56 seconds (Japanese)**. Both editions keep the technical introduction and focus the demonstrations on operations and outcomes.
 
 ## What the introduction explains
 
@@ -91,6 +91,7 @@ python scripts/build.py --lang all --frames-only
 ```
 
 - `scripts/prepare_storyboard.py`: bilingual narration and scene definitions.
+- `scripts/shorten_storyboard.py`: shared 13-scene edit and concise narration for both 3–4 minute editions.
 - `scripts/build.py`: diagrams, synthesized narration, timed subtitles, and video assembly.
 - `storyboard/{ja,en}.json`: generated scene specifications; `voice` is the human-readable transcript and `tts` is pronunciation-controlled speech input.
 - `captures/`: unchanged screenshots used in the recorded demonstration.

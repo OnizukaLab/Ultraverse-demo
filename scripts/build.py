@@ -39,7 +39,7 @@ def render(s,lang,image=None):
     fitted(d,80,174,s['sub'],1760,29,MUTED)
     d.line((80,230,1840,230),fill=DIM,width=2)
     text(d,80,1030,'Onizuka Lab  •  Demo revision: 2026-12-20  •  Captures: 2026-12-09',20,MUTED)
-    text(d,1770,1030,s['id']+' / 22',20,MUTED)
+    text(d,1770,1030,s['id']+' / '+str(s.get('scene_count',22)),20,MUTED)
     k=s['kind']
     if k=='hero':
         text(d,100,340,'ULTRAVERSE',110,TEAL,True)
@@ -174,7 +174,7 @@ async def build(lang,frames_only=False,only_scene=None):
                 f=out/f"scene_{s['id']}_{j:02}.png";render(s,lang,img).save(f);frames.append(f)
             seq=out/f"seq_{s['id']}.txt";seq.write_text(''.join(f"file '{f}'\nduration {seconds/len(frames):.8f}\n" for f in frames)+f"file '{frames[-1]}'\n")
             subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(seq),'-i',str(voice),'-af','apad','-t',str(seconds),'-vf',f'fps=24,tpad=stop_mode=clone:stop_duration={seconds}','-fps_mode','cfr','-c:v','libx264','-threads','4','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k',str(clip)],check=True)
-        offset+=seconds;print(f"{lang} rendered {s['id']}/22 ({seconds:.1f}s)",flush=True)
+        offset+=seconds;print(f"{lang} rendered {s['id']}/{len(scenes)} ({seconds:.1f}s)",flush=True)
     join=out/'join.txt';join.write_text(''.join(f"file '{f}'\n" for f in clips))
     target=P/f'media/Ultraverse_Demo_{lang.upper()}.mp4'
     srt=P/f'media/Ultraverse_Demo_{lang.upper()}.srt';srt.write_text('\n'.join(subtitles))

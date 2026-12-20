@@ -1,87 +1,51 @@
 ## 01. Repair the past. Recompute the present.
 
-What would the database look like today if a past mistake had been corrected? Ultraverse goes back to the past, repairs a transaction, and recomputes its consequences up to the present. We first explain the principle and the technology, then demonstrate repairs to a rice price registration and a duplicate coupon redemption.
+Ultraverse repairs historical mistakes and reconstructs the database that should exist today. Let us see the principle, the technology, and two retail examples.
 
-## 02. Commit is the boundary of ordinary rollback
+## 02. Example: a double-booked flight seat
 
-In conventional transaction processing, rollback can undo changes before commit. Once a transaction has committed, an ordinary rollback cannot cancel it retroactively. This does not mean that a database can never be repaired. Applications instead issue new corrective or compensating transactions. The difficult part is keeping later, dependent business results consistent.
+Ordinary rollback cannot undo a committed transaction. Consider a double-booked flight seat: deleting one reservation does not fix later bookings or payments. We must identify the downstream effects and the refunds or rebooking required.
 
-## 03. Example: a double-booked flight seat
+## 03. Go back → repair → return to a new present
 
-Suppose an application defect causes two reservations for the same seat to commit. Billing, seat allocation, and notifications follow. Deleting one reservation row does not automatically repair those downstream consequences. Conventional applications need business-specific compensation, such as refunds and rebooking.
+Ultraverse first goes back to a state before the error. It then modifies, inserts, or deletes a historical transaction, and replays affected operations up to the present. This creates a new database universe. Comparing the two present states reveals what must change.
 
-## 04. 1. Go back in the past
+## 04. Technology 1: dependencies inside a transaction
 
-First, go back to a past state. The upper timeline shows the original history, from an erroneous transaction to the present. Below it, we construct an alternative history starting before that transaction. Time travel here operates on the database and its recorded business transaction history.
+Inside each transaction, dynamic symbolic execution tracks how database values influence calculations, branches, and updates. It preserves this logic in a compact SQL procedure. When corrected spending crosses a membership threshold, replay can take a different branch and update the tier.
 
-## 05. 2. Repair the past transaction
+## 05. Technology 2: dependencies between transactions
 
-Next, modify, insert, or delete a transaction in the past. Correct an erroneous price registration, insert a missing corrective operation, or remove a fraudulent coupon redemption. This repair point creates a branch in the database history.
+Between transactions, database read and write dependencies identify where changes can propagate. Ultraverse skips unaffected work and runs independent operations in parallel. Combining these two levels preserves application logic while scaling beyond what dynamic symbolic execution alone achieves.
 
-## 06. 3. Go back to the future
+## 06. Demo 1: correct a historical rice price
 
-Then recompute the affected later operations according to the business logic. Changing the past can change present-day payments and membership tiers. The result is a new database universe. Comparing it with the original present lets us inspect a repair or explore a what-if scenario.
+Our recorded retail demo covers 2,467 households and about 226,000 transactions after the checkpoint. First, correct the Tokyo rice price from 3,285 to 3,787 yen. Select Ultraverse replay and load the checkpoint. Purchase history stays fixed throughout this analysis.
 
-## 07. Technology 1: dependencies inside a transaction
+## 07. Replay the price correction
 
-The first key is inside a single transaction. Ultraverse uses dynamic symbolic execution to capture how values read from the database influence calculations, branches, and updates. It represents this business logic as a compact SQL procedure that preserves its effect on persistent database state.
+Start replay. The recorded run processed 4,823 transactions in 10.352 seconds, changing 76 rows across six tables. Loading time is excluded. Waiting has been shortened in this video.
 
-## 08. Re-evaluate branches, not just values
+## 08. A correction reaches the following month
 
-For example, a household becomes a Silver member when monthly spending reaches twenty thousand yen. If a price correction pushes spending over that threshold, the membership decision must change too. Replaying only the originally recorded update statements can miss this change in control flow. Preserving the calculations and branches inside the transaction is essential for correct recomputation.
+For household 1870, spending rises above twenty thousand yen. Bronze becomes Silver, a new 150-yen coupon appears, and the next month's payment falls from 5,022 to 4,860 yen. These are the downstream outcomes that require correction.
 
-## 09. Technology 2: dependencies between transactions
+## 09. Demo 2: remove a duplicate coupon redemption
 
-The second key is dependency tracking between transactions. If one transaction writes data that a later transaction reads, the change can propagate. Ultraverse analyzes the columns and rows that queries may read or write to track these dependencies. It excludes unaffected work and replays mutually independent operations in parallel.
+Next, delete a duplicate coupon redemption. We compare selective and full replay using the same checkpoint and correction.
 
-## 10. Two levels of analysis enable scalability
+## 10. Ultraverse replays just 68 transactions
 
-Dynamic symbolic execution alone does not automatically make replay over a long transaction history scalable. Ultraverse combines application semantics within a transaction with database dependency analysis across transactions. The first preserves business logic; the second reduces the amount of work to replay. Selective replay and safe parallelism are what turn this combination into a scalable approach.
+Ultraverse replays only 68 transactions. Replay takes 0.174 seconds, or 1.26 seconds through result generation, excluding checkpoint loading.
 
-## 11. Demo: repairing retail transaction history
+## 11. Repair payments and manufacturer settlement
 
-We now demonstrate retail database repair. The dataset combines real shopping histories with official Japanese rice prices and modeled rice purchases. It covers 2,467 households and 225,613 transactions after the checkpoint. Holding purchase history fixed, we recompute accounting, points, and membership outcomes. This is not a demand forecasting experiment.
+The discount changes from two hundred to one hundred yen. Payment becomes 8,787 yen, and spending and manufacturer settlement change too: four affected rows in total.
 
-## 12. Demo 1: correct a historical rice price
+## 12. Performance depends on the timing boundary
 
-Here is the recorded application. We correct a rice price registered for a Tokyo store in October. Select Ultraverse replay, then load the checkpoint.
+Full replay produces the same four displayed changes. Through result generation, this single recorded comparison shows a 384-fold speedup. Including checkpoint loading, it is 9.1-fold. Pre-analysis and initial database creation are excluded; whole-database equality was not independently verified.
 
-## 13. Select the transactions that need replay
+## 13. Go back. Repair. Return to a new present.
 
-After loading, the application shows the transactions selected for replay. We then start replay to recompute the effects of the correction. Checkpoint loading took 77.73 seconds and is measured separately from replay.
-
-## 14. Replay the price correction
-
-This replay completed in 10.352 seconds. It executed 4,823 transactions, or 2.14 percent of the history. The correction changed 76 rows across six tables.
-
-## 15. A correction reaches the following month
-
-For one household, monthly spending crosses twenty thousand yen. Its tier changes from Bronze to Silver, generating a new 150-yen coupon. The payment for a purchase in the following month changes too. This illustrates the business consequences of a corrected historical input.
-
-## 16. Demo 2: remove a duplicate coupon redemption
-
-Next, remove a fraudulent duplicate redemption from the past. We compare Ultraverse and full replay using the same checkpoint and the same correction.
-
-## 17. Ultraverse replays just 68 transactions
-
-Ultraverse replayed just 68 transactions out of roughly 226,000. Replay took 0.174 seconds. The displayed time from replay start to results was 1.26 seconds. These figures exclude checkpoint loading.
-
-## 18. Repair payments and manufacturer settlement
-
-The duplicate discount is corrected from two hundred to one hundred yen. The payment, monthly spending, and manufacturer settlement are updated. Four rows in four tables change. There is no changed points row in this particular case.
-
-## 19. Full replay executes 225,612 transactions
-
-Full replay processes all 225,612 transactions remaining after the deletion, including unrelated work. It takes several minutes. This video speeds through the captured progress screens and omits waiting time; the elapsed times shown by the application are the recorded measurements.
-
-## 20. Full replay produces the same four displayed changes
-
-Full replay finished in 459.107 seconds, or 483.78 seconds through result generation. The four changed rows shown in the interface match the Ultraverse result. This is a comparison of displayed changes, not an independent verification of the entire database.
-
-## 21. Performance depends on the timing boundary
-
-In this recorded case, the speedup was about 384 times from replay start through result generation, and about 2,639 times for replay alone. Including checkpoint loading reduces the speedup to about 9.1 times. These are measurements for this localized repair, not a universal performance guarantee. Pre-analysis and initial database construction are excluded.
-
-## 22. Go back. Repair. Return to a new present.
-
-Ultraverse goes back to the past, repairs it, and constructs a new present-day database. Dynamic symbolic execution captures dependencies within a transaction. Database reads and writes capture dependencies between transactions. Together, they preserve business logic while making recomputation selective and fast. This does not reverse real-world events such as sent notifications or completed payments; those require separate compensation.
+The benefit is identifying compensation targets from transaction history, within the recorded and replayable scope. Actual refunds, rebooking, and notifications still need separate execution. Ultraverse shows which database outcomes must be repaired.

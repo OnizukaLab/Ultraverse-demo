@@ -88,6 +88,8 @@ add('end',
 '1つの取引内：計算と分岐を保持','取引間：影響する処理を選択・並列化','外部への通知・決済には別途補償が必要']),
 ('Go back. Repair. Return to a new present.','Preserve business logic while replaying less work','Ultraverse goes back to the past, repairs it, and constructs a new present-day database. Dynamic symbolic execution captures dependencies within a transaction. Database reads and writes capture dependencies between transactions. Together, they preserve business logic while making recomputation selective and fast. This does not reverse real-world events such as sent notifications or completed payments; those require separate compensation.',[
 'Within a transaction: preserve calculations and branches','Between transactions: selective and parallel replay','External notifications and payments need separate compensation']))
+from shorten_storyboard import shorten
+scenes={lang:shorten(ss,lang) for lang,ss in scenes.items()}
 for lang,ss in scenes.items():
     for i,s in enumerate(ss):
         s['id']=f'{i+1:02}'
